@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["@repo/ui#build"],
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": [
+        "NEXT_PUBLIC_API_URL",
+        "NEXT_PUBLIC_AUTH_URL",
+        "NEXT_PUBLIC_APP_NAME",
+        "NODE_ENV"
+      ]
+    },
+    "dev": {
+      "dependsOn": ["@repo/ui#build"],
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {},
+    "check-types": {
+      "dependsOn": ["@repo/ui#build"]
+    },
+    "test": {
+      "outputs": ["coverage/**"]
+    }
+  }
+}

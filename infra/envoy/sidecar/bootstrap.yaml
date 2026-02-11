@@ -1,0 +1,61 @@
+# ============================================================
+# Envoy Sidecar — Bootstrap config genérico
+# ============================================================
+# Copie este snippet para o template de qualquer Deployment
+# que precisar participar do service mesh.
+#
+# Substitua:
+#   ${SERVICE_NAME} — nome do serviço
+#   ${LOCAL_PORT}   — porta do container principal
+# ============================================================
+
+# Adicionar no spec.template.spec.containers:
+sidecar_container:
+  name: envoy-sidecar
+  image: ghcr.io/harpia/envoy-sidecar:latest
+  ports:
+    - name: mesh-inbound
+      containerPort: 15006
+    - name: mesh-outbound
+      containerPort: 15001
+  env:
+    - name: SERVICE_NAME
+      value: "${SERVICE_NAME}"
+    - name: LOCAL_PORT
+      value: "${LOCAL_PORT}"
+  volumeMounts:
+    - name: envoy-sidecar-config
+      mountPath: /etc/envoy/envoy.yaml
+      subPath: envoy-sidecar.yaml
+      readOnly: true
+    - name: mesh-certs
+      mountPath: /etc/envoy/certs
+      readOnly: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  livenessProbe:
+    httpGet:
+      path: /ready
+      port: 9901
+    initialDelaySeconds: 5
+    periodSeconds: 15
+  readinessProbe:
+    httpGet:
+      path: /ready
+      port: 9901
+    initialDelaySeconds: 3
+    periodSeconds: 5
+
+# Adicionar no spec.template.spec.volumes:
+sidecar_volumes:
+  - name: envoy-sidecar-config
+    configMap:
+      name: envoy-sidecar-config
+  - name: mesh-certs
+    secret:
+      secretName: harpia-mesh-tls

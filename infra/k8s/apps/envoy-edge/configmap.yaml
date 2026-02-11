@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: envoy-edge-config
+  namespace: harpia
+  labels:
+    app: envoy-edge
+    tier: gateway
+data:
+  envoy.yaml: |
+    # Referência ao conteúdo de envoy-edge.yaml
+    # Em produção, montar via volume ou usar ConfigMap com dados do arquivo
+    # Veja: infra/envoy/edge/envoy-edge.yaml

@@ -1,0 +1,155 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ratelimit
+  namespace: harpia
+  labels:
+    app: ratelimit
+    tier: gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ratelimit
+  template:
+    metadata:
+      labels:
+        app: ratelimit
+        tier: gateway
+    spec:
+      containers:
+        - name: ratelimit
+          image: ghcr.io/harpia/ratelimit:latest
+          ports:
+            - name: grpc
+              containerPort: 8081
+              protocol: TCP
+            - name: http-debug
+              containerPort: 6070
+              protocol: TCP
+          env:
+            - name: USE_STATSD
+              value: "false"
+            - name: LOG_LEVEL
+              value: info
+            - name: REDIS_SOCKET_TYPE
+              value: tcp
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: harpia-redis-secrets
+                  key: url
+            - name: REDIS_AUTH
+              valueFrom:
+                secretKeyRef:
+                  name: harpia-redis-secrets
+                  key: password
+            - name: RUNTIME_ROOT
+              value: /data
+            - name: RUNTIME_SUBDIRECTORY
+              value: ratelimit
+            - name: RUNTIME_IGNOREDOTFILES
+              value: "true"
+            - name: RUNTIME_WATCH_ROOT
+              value: "false"
+          volumeMounts:
+            - name: ratelimit-config
+              mountPath: /data/ratelimit/config/config.yaml
+              subPath: config.yaml
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 6070
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 6070
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: ratelimit-config
+          configMap:
+            name: ratelimit-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ratelimit
+  namespace: harpia
+  labels:
+    app: ratelimit
+spec:
+  type: ClusterIP
+  selector:
+    app: ratelimit
+  ports:
+    - name: grpc
+      port: 8081
+      targetPort: 8081
+      protocol: TCP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ratelimit-config
+  namespace: harpia
+  labels:
+    app: ratelimit
+data:
+  config.yaml: |
+    domain: harpia_edge
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: minute
+          requests_per_unit: 300
+      - key: channel
+        value: web
+        rate_limit:
+          unit: minute
+          requests_per_unit: 200
+      - key: channel
+        value: pdv
+        rate_limit:
+          unit: minute
+          requests_per_unit: 500
+      - key: channel
+        value: mobile
+        rate_limit:
+          unit: minute
+          requests_per_unit: 150
+      - key: channel
+        value: api
+        rate_limit:
+          unit: minute
+          requests_per_unit: 100
+      - key: generic_key
+        value: api_route
+        rate_limit:
+          unit: minute
+          requests_per_unit: 100
+      - key: generic_key
+        value: web_route
+        rate_limit:
+          unit: minute
+          requests_per_unit: 200
+      - key: generic_key
+        value: pdv_route
+        rate_limit:
+          unit: minute
+          requests_per_unit: 500
+      - key: generic_key
+        value: mobile_route
+        rate_limit:
+          unit: minute
+          requests_per_unit: 150

@@ -1,0 +1,40 @@
+{
+  "name": "@origami/auth",
+  "version": "0.0.1",
+  "description": "origami ERP — Shared auth library (OAuth2, JWT RS256, Sessions, RBAC)",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./guards": "./dist/guards/index.js",
+    "./tokens": "./dist/tokens/index.js",
+    "./sessions": "./dist/sessions/index.js",
+    "./permissions": "./dist/permissions/index.js",
+    "./constants": "./dist/constants.js",
+    "./types": "./dist/types.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "lint": "eslint 'src/**/*.ts'",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/jwt": "^11.0.0",
+    "ioredis": "^5.4.2",
+    "jose": "^6.0.8",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.7"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=11.0.0",
+    "@nestjs/core": ">=11.0.0",
+    "reflect-metadata": ">=0.2.0"
+  }
+}

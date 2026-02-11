@@ -1,0 +1,114 @@
+# ============================================================
+# origami ERP — Envoy + Rate Limit (Docker Compose)
+# ============================================================
+# Uso: docker compose -f docker-compose.envoy.yml up -d
+# Pré-requisito: certs gerados em certs/ e JWKS em jwks/
+# Rede: conecta na rede origami_net do compose principal
+# ============================================================
+
+services:
+  # ── Envoy Edge Proxy ───────────────────────────────
+  envoy-edge:
+    build:
+      context: ./envoy
+      dockerfile: Dockerfile.edge
+    container_name: origami-envoy-edge
+    restart: unless-stopped
+    ports:
+      - "10443:10443"   # HTTPS (TLS termination)
+      - "10080:10080"   # HTTP → HTTPS redirect
+      - "9901:9901"     # Admin / stats / health
+    volumes:
+      - ./envoy/edge/envoy-edge.yaml:/etc/envoy/envoy.yaml:ro
+      - ./envoy/certs:/etc/envoy/certs:ro
+      - ./envoy/jwks:/etc/envoy/jwks:ro
+    networks:
+      - origami_net
+    depends_on:
+      ratelimit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:9901/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+
+  # ── Rate Limit Service ─────────────────────────────
+  ratelimit:
+    build:
+      context: ./envoy/ratelimit
+      dockerfile: Dockerfile
+    container_name: origami-ratelimit
+    restart: unless-stopped
+    ports:
+      - "8081:8081"     # gRPC (Envoy se conecta aqui)
+      - "6070:6070"     # Debug/HTTP stats
+    environment:
+      USE_STATSD: "false"
+      LOG_LEVEL: info
+      REDIS_SOCKET_TYPE: tcp
+      REDIS_URL: origami-redis:6379
+      REDIS_AUTH: origami@2025!
+      RUNTIME_ROOT: /data
+      RUNTIME_SUBDIRECTORY: ratelimit
+      RUNTIME_IGNOREDOTFILES: "true"
+      RUNTIME_WATCH_ROOT: "false"
+    volumes:
+      - ./envoy/ratelimit/config.yaml:/data/ratelimit/config/config.yaml:ro
+    networks:
+      - origami_net
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:6070/healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+
+  # ── Redis (referência ao serviço existente) ────────
+  redis:
+    image: redis:7
+    container_name: origami-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    environment:
+      REDIS_PASSWORD: origami@2025!
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - origami_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  redis_data:
+
+networks:
+  origami_net:
+    name: origami_net
+    driver: bridge

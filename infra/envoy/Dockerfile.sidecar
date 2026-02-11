@@ -1,0 +1,23 @@
+# ============================================================
+# Envoy Sidecar Proxy — Dockerfile
+# ============================================================
+FROM envoyproxy/envoy:v1.31-latest
+
+LABEL maintainer="origami"
+LABEL description="Envoy Sidecar Proxy — mTLS, LB, Retry, Observability"
+
+# Copiar configuração do sidecar
+COPY sidecar/envoy-sidecar.yaml /etc/envoy/envoy.yaml
+
+# Criar diretórios para certs mTLS
+RUN mkdir -p /etc/envoy/certs
+
+# Health check via admin
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1:9901/ready || exit 1
+
+# Inbound: 15006, Outbound: 15001, Admin: 9901
+EXPOSE 15006 15001 9901
+
+ENTRYPOINT ["/usr/local/bin/envoy"]
+CMD ["-c", "/etc/envoy/envoy.yaml", "--service-cluster", "origami-sidecar", "--service-node", "sidecar-0"]

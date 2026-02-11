@@ -1,0 +1,46 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["@origami/auth#build", "^build"],
+      "outputs": ["dist/**"],
+      "env": [
+        "DATABASE_URL",
+        "REDIS_HOST",
+        "REDIS_PORT",
+        "REDIS_PASSWORD",
+        "JWT_PRIVATE_KEY",
+        "JWT_PUBLIC_KEY",
+        "JWT_KEY_ID",
+        "AUTH_SERVER_URL",
+        "OAUTH2_CLIENT_ID",
+        "OAUTH2_CLIENT_SECRET",
+        "CORS_ORIGIN",
+        "PORT",
+        "NODE_ENV"
+      ]
+    },
+    "dev": {
+      "dependsOn": ["@origami/auth#build"],
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {},
+    "check-types": {
+      "dependsOn": ["@origami/auth#build"]
+    },
+    "test": {
+      "outputs": ["coverage/**"]
+    },
+    "prisma:generate": {
+      "cache": false
+    },
+    "prisma:migrate": {
+      "cache": false
+    },
+    "db:setup": {
+      "cache": false
+    }
+  }
+}

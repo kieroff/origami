@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envoy-edge
+  namespace: harpia
+  labels:
+    app: envoy-edge
+    tier: gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: envoy-edge
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: envoy-edge
+        tier: gateway
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9901"
+        prometheus.io/path: "/stats/prometheus"
+    spec:
+      terminationGracePeriodSeconds: 30
+      serviceAccountName: envoy-edge
+      containers:
+        - name: envoy
+          image: ghcr.io/harpia/envoy-edge:latest
+          ports:
+            - name: https
+              containerPort: 10443
+              protocol: TCP
+            - name: http
+              containerPort: 10080
+              protocol: TCP
+            - name: admin
+              containerPort: 9901
+              protocol: TCP
+          volumeMounts:
+            - name: envoy-config
+              mountPath: /etc/envoy/envoy.yaml
+              subPath: envoy.yaml
+              readOnly: true
+            - name: tls-certs
+              mountPath: /etc/envoy/certs
+              readOnly: true
+            - name: jwks
+              mountPath: /etc/envoy/jwks
+              readOnly: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: 9901
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 9901
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - "sleep 10 && wget -qO- http://127.0.0.1:9901/healthcheck/fail"
+      volumes:
+        - name: envoy-config
+          configMap:
+            name: envoy-edge-config
+        - name: tls-certs
+          secret:
+            secretName: envoy-edge-tls
+        - name: jwks
+          configMap:
+            name: envoy-jwks

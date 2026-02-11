@@ -1,0 +1,7 @@
+# Ignorar certificados gerados (dev) e chaves privadas
+*.key
+*.crt
+*.csr
+*.srl
+*.pem
+!generate-dev-certs.sh

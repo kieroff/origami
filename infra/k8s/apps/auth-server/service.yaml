@@ -1,0 +1,20 @@
+# ============================================================
+# Auth Server — K8s Service
+# ============================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-server
+  namespace: harpia
+  labels:
+    app: auth-server
+    tier: auth
+spec:
+  type: ClusterIP
+  ports:
+    - port: 4000
+      targetPort: 4000
+      protocol: TCP
+      name: http
+  selector:
+    app: auth-server

@@ -1,0 +1,74 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: envoy-edge-netpol
+  namespace: harpia
+  labels:
+    app: envoy-edge
+spec:
+  podSelector:
+    matchLabels:
+      app: envoy-edge
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Permite tráfego externo nas portas HTTPS e HTTP
+    - ports:
+        - port: 10443
+          protocol: TCP
+        - port: 10080
+          protocol: TCP
+  egress:
+    # Permite acesso às apps internas (BFFs + API)
+    - to:
+        - podSelector:
+            matchLabels:
+              tier: backend
+      ports:
+        - port: 3000
+          protocol: TCP
+    # Permite acesso ao rate limit service
+    - to:
+        - podSelector:
+            matchLabels:
+              app: ratelimit
+      ports:
+        - port: 8081
+          protocol: TCP
+    # DNS
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mesh-internal-only
+  namespace: harpia
+  labels:
+    tier: mesh
+spec:
+  podSelector:
+    matchLabels:
+      tier: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    # Permite tráfego apenas do Envoy edge e de outros sidecars mesh
+    - from:
+        - podSelector:
+            matchLabels:
+              app: envoy-edge
+        - podSelector:
+            matchLabels:
+              tier: backend
+      ports:
+        - port: 3000
+          protocol: TCP
+        - port: 15006
+          protocol: TCP

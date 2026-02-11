@@ -1,0 +1,91 @@
+# ============================================================
+# Harpia ERP — Rate Limit Service Configuration
+# ============================================================
+# Usado pelo envoyproxy/ratelimit para políticas distribuídas
+# Backend: Redis
+# Domain: harpia_edge (mapeado no envoy-edge.yaml)
+# ============================================================
+
+domain: harpia_edge
+descriptors:
+  # ── Global: por IP ─────────────────────────────────
+  - key: remote_address
+    rate_limit:
+      unit: minute
+      requests_per_unit: 300
+
+  # ── Por canal: Web ─────────────────────────────────
+  - key: channel
+    value: web
+    rate_limit:
+      unit: minute
+      requests_per_unit: 200
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 20
+
+  # ── Por canal: PDV (alta frequência) ───────────────
+  - key: channel
+    value: pdv
+    rate_limit:
+      unit: minute
+      requests_per_unit: 500
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 50
+
+  # ── Por canal: Mobile ──────────────────────────────
+  - key: channel
+    value: mobile
+    rate_limit:
+      unit: minute
+      requests_per_unit: 150
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 15
+
+  # ── Por canal: API direto ──────────────────────────
+  - key: channel
+    value: api
+    rate_limit:
+      unit: minute
+      requests_per_unit: 100
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 10
+
+  # ── Por rota: api ──────────────────────────────────
+  - key: generic_key
+    value: api_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 100
+
+  # ── Por rota: web ──────────────────────────────────
+  - key: generic_key
+    value: web_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 200
+
+  # ── Por rota: pdv ──────────────────────────────────
+  - key: generic_key
+    value: pdv_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 500
+
+  # ── Por rota: mobile ───────────────────────────────
+  - key: generic_key
+    value: mobile_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 150

@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: envoy-edge
+  namespace: harpia
+  labels:
+    app: envoy-edge
+    tier: gateway
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9901"
+spec:
+  type: LoadBalancer
+  selector:
+    app: envoy-edge
+  ports:
+    - name: https
+      port: 443
+      targetPort: 10443
+      protocol: TCP
+    - name: http
+      port: 80
+      targetPort: 10080
+      protocol: TCP

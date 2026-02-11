@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: origami-prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=30d'
+    networks:
+      - origami-monitoring
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: origami-grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=origami_grafana
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    ports:
+      - "3100:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - origami-monitoring
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.58
+    container_name: origami-jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"   # Jaeger UI
+      - "4317:4317"     # OTLP gRPC
+      - "4318:4318"     # OTLP HTTP
+    networks:
+      - origami-monitoring
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.104.0
+    container_name: origami-otel-collector
+    volumes:
+      - ./otel/otel-collector-config.yml:/etc/otelcol-contrib/config.yaml
+    ports:
+      - "4319:4318"     # OTLP HTTP (host port offset)
+      - "8889:8889"     # Prometheus exporter
+    depends_on:
+      - jaeger
+      - prometheus
+    networks:
+      - origami-monitoring
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  origami-monitoring:
+    driver: bridge

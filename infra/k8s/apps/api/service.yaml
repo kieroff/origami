@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: harpia-api
+  namespace: harpia
+  labels:
+    app: harpia-api
+spec:
+  type: ClusterIP
+  selector:
+    app: harpia-api
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+      protocol: TCP

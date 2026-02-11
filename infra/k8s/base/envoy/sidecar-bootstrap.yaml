@@ -1,0 +1,63 @@
+# ============================================================
+# Envoy Sidecar — Bootstrap Template para Injection
+# ============================================================
+# Este template é usado para injetar o sidecar Envoy nos pods.
+# Variáveis substituídas em runtime:
+#   ${SERVICE_NAME}  — nome do serviço (ex: api, bff-web)
+#   ${SERVICE_PORT}  — porta local do serviço (ex: 3000)
+# ============================================================
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: envoy-sidecar-bootstrap
+  namespace: harpia
+  labels:
+    app: envoy-sidecar
+    tier: mesh
+data:
+  sidecar-container.yaml: |
+    name: envoy-sidecar
+    image: ghcr.io/harpia/envoy-sidecar:latest
+    ports:
+      - name: mesh-inbound
+        containerPort: 15006
+        protocol: TCP
+      - name: mesh-outbound
+        containerPort: 15001
+        protocol: TCP
+    volumeMounts:
+      - name: envoy-sidecar-config
+        mountPath: /etc/envoy/envoy.yaml
+        subPath: envoy-sidecar.yaml
+        readOnly: true
+      - name: mesh-certs
+        mountPath: /etc/envoy/certs
+        readOnly: true
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    livenessProbe:
+      httpGet:
+        path: /ready
+        port: 9901
+      initialDelaySeconds: 5
+      periodSeconds: 15
+    readinessProbe:
+      httpGet:
+        path: /ready
+        port: 9901
+      initialDelaySeconds: 3
+      periodSeconds: 5
+
+  sidecar-volumes.yaml: |
+    - name: envoy-sidecar-config
+      configMap:
+        name: envoy-sidecar-config
+    - name: mesh-certs
+      secret:
+        secretName: harpia-mesh-tls

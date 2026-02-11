@@ -1,0 +1,22 @@
+# ============================================================
+# Envoy Edge Proxy — Dockerfile
+# ============================================================
+FROM envoyproxy/envoy:v1.31-latest
+
+LABEL maintainer="origami"
+LABEL description="Envoy Edge Proxy — TLS, Rate Limit, Auth, Channel Routing"
+
+# Copiar configuração do edge proxy
+COPY edge/envoy-edge.yaml /etc/envoy/envoy.yaml
+
+# Criar diretórios para certs e JWKS
+RUN mkdir -p /etc/envoy/certs /etc/envoy/jwks
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1:9901/ready || exit 1
+
+EXPOSE 10443 10080 9901
+
+ENTRYPOINT ["/usr/local/bin/envoy"]
+CMD ["-c", "/etc/envoy/envoy.yaml", "--service-cluster", "origami-edge", "--service-node", "edge-0"]

@@ -1,0 +1,83 @@
+# ============================================================
+# Harpia ERP — Rate Limit Descriptors (Edge)
+# ============================================================
+# Descritores usados pelo filtro envoy.filters.http.ratelimit
+# para identificar ações de rate limiting por rota e canal.
+# ============================================================
+
+descriptors:
+  # ── Rate limit global por IP ───────────────────────
+  - key: remote_address
+    rate_limit:
+      unit: minute
+      requests_per_unit: 300
+
+  # ── Rate limit por canal ───────────────────────────
+  - key: channel
+    value: web
+    rate_limit:
+      unit: minute
+      requests_per_unit: 200
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 20
+
+  - key: channel
+    value: pdv
+    rate_limit:
+      unit: minute
+      requests_per_unit: 500
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 50
+
+  - key: channel
+    value: mobile
+    rate_limit:
+      unit: minute
+      requests_per_unit: 150
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 15
+
+  - key: channel
+    value: api
+    rate_limit:
+      unit: minute
+      requests_per_unit: 100
+    descriptors:
+      - key: remote_address
+        rate_limit:
+          unit: second
+          requests_per_unit: 10
+
+  # ── Rate limit por rota ────────────────────────────
+  - key: generic_key
+    value: api_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 100
+
+  - key: generic_key
+    value: web_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 200
+
+  - key: generic_key
+    value: pdv_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 500
+
+  - key: generic_key
+    value: mobile_route
+    rate_limit:
+      unit: minute
+      requests_per_unit: 150

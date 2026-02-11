@@ -1,0 +1,14 @@
+# ============================================================
+# Auth Server — K8s ConfigMap
+# ============================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-server-config
+  namespace: harpia
+  labels:
+    app: auth-server
+data:
+  redis-host: "redis"
+  redis-port: "6379"
+  auth-issuer-url: "https://auth.harpia.cloud/auth"
