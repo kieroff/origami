@@ -7,7 +7,6 @@ import { CreateUserDto } from './dto/create.users.dto';
 import { UpdateUserDto } from './dto/update.users.dto';
 import { UsersRepository } from './users.repository';
 import { User } from '@prisma/client';
-import { format } from 'date-fns';
 
 @Injectable()
 export class UsersService {
@@ -59,8 +58,8 @@ export class UsersService {
   private formatUserDate(user: User) {
     return {
       ...user,
-      created_at: format(new Date(user.created_at), 'dd/MM/yyyy HH:mm:ss'),
-      updated_at: format(new Date(user.updated_at), 'dd/MM/yyyy HH:mm:ss'),
+      created_at: user.created_at.toISOString(),
+      updated_at: user.updated_at.toISOString(),
     };
   }
 

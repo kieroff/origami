@@ -23,7 +23,7 @@ const BASE_URL = __ENV.API_URL || 'http://localhost:3000/api/v1';
 
 export function setup() {
   const loginRes = http.post(`${BASE_URL}/auth/login`, JSON.stringify({
-    email: 'admin@harpia.app',
+    email: 'admin@origami.dev',
     password: 'admin123',
   }), {
     headers: { 'Content-Type': 'application/json' },

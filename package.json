@@ -16,7 +16,7 @@
     "infra:logs": "cd infra && docker-compose logs -f",
     "infra:status": "cd infra && docker-compose ps",
     "infra:health": "bash infra/scripts/health-check.sh",
-    "infra:init": "pnpm infra:up && bash infra/scripts/vault/init.sh && bash infra/scripts/vault/seed.dev.sh"
+    "infra:init": "pnpm infra:up && pnpm infra:health"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",

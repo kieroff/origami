@@ -48,7 +48,7 @@ pnpm infra:init
 pnpm db:backup
 
 # Restaurar backup
-pnpm db:restore infra/backup/postgres/evania_YYYYMMDD_HHMMSS.dump
+pnpm db:restore infra/backup/postgres/origami_YYYYMMDD_HHMMSS.dump
 ```
 
 ## 🏥 Healthchecks Automáticos
@@ -77,7 +77,7 @@ Todos os serviços possuem healthchecks configurados:
 ```bash
 # Clone o repositório
 git clone <repo-url>
-cd evania
+cd origami
 
 # Instale as dependências
 pnpm install
@@ -211,10 +211,10 @@ pnpm infra:status
 Saída:
 ```
 NAME              STATUS          PORTS
-evania-postgres   Up (healthy)    0.0.0.0:5432->5432/tcp
-evania-redis      Up (healthy)    0.0.0.0:6379->6379/tcp
-evania-vault      Up (healthy)    0.0.0.0:8200->8200/tcp
-evania-mailhog    Up (healthy)    0.0.0.0:1025,8025->1025,8025/tcp
+origami-postgres   Up (healthy)    0.0.0.0:5432->5432/tcp
+origami-redis      Up (healthy)    0.0.0.0:6379->6379/tcp
+origami-vault      Up (healthy)    0.0.0.0:8200->8200/tcp
+origami-mailhog    Up (healthy)    0.0.0.0:1025,8025->1025,8025/tcp
 ```
 
 ### Healthcheck Detalhado
@@ -241,13 +241,13 @@ Saída:
 
 ### PostgreSQL
 ```bash
-docker exec -it evania-postgres psql -U evania -d evaniadb
+docker exec -it origami-postgres psql -U origami -d origamidb
 ```
 
 ### Redis
 ```bash
-docker exec -it evania-redis redis-cli
-# auth evania@2025!
+docker exec -it origami-redis redis-cli
+# auth origami@2025!
 ```
 
 ### Vault
@@ -267,7 +267,7 @@ http://localhost:8025
 - ⚠️ **Vault em DEV**: Não usar em produção (dados na memória)
 - 💾 **Volumes Persistentes**: Dados do PostgreSQL e Redis são preservados
 - 🔄 **Restart Policy**: Containers reiniciam automaticamente (unless-stopped)
-- 🌐 **Network**: Todos os serviços na rede `evania_net`
+- 🌐 **Network**: Todos os serviços na rede `origami_net`
 - 🧪 **MailHog**: Captura emails sem enviar (seguro para testes)
 
 ## 🎓 Boas Práticas

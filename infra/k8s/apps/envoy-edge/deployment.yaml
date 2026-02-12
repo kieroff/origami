@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: envoy-edge
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-edge
     tier: gateway
@@ -30,7 +30,7 @@ spec:
       serviceAccountName: envoy-edge
       containers:
         - name: envoy
-          image: ghcr.io/harpia/envoy-edge:latest
+          image: ghcr.io/origami/envoy-edge:latest
           ports:
             - name: https
               containerPort: 10443

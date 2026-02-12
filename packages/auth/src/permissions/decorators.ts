@@ -1,5 +1,5 @@
 // ============================================================
-// @harpia/auth — Decorators
+// @origami/auth — Decorators
 // ============================================================
 
 import { SetMetadata, createParamDecorator, ExecutionContext } from '@nestjs/common';
@@ -50,7 +50,7 @@ export const Channel = createParamDecorator(
     const request = ctx.switchToHttp().getRequest();
     return (
       (request.user as AuthenticatedUser)?.channel ??
-      request.headers['x-harpia-channel']
+      request.headers['x-origami-channel']
     );
   },
 );

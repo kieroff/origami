@@ -9,9 +9,9 @@ echo "▶ Seeding API secrets (DEV)..."
 vault kv put secret/api/database \
   HOST=postgres \
   PORT=5432 \
-  USER=evania \
-  PASSWORD=evania \
-  NAME=evaniadb
+  USER=origami \
+  PASSWORD=origami \
+  NAME=origamidb
 
 vault kv put secret/api/jwt \
   SECRET=dev_jwt_secret \

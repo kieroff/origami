@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: harpia-api
-  namespace: harpia
+  name: origami-api
+  namespace: origami
   labels:
-    app: harpia-api
+    app: origami-api
 spec:
   type: ClusterIP
   selector:
-    app: harpia-api
+    app: origami-api
   ports:
     - name: http
       port: 3000

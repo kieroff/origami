@@ -84,7 +84,7 @@ static_resources:
                   - name: envoy.filters.http.ratelimit
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.ratelimit.v3.RateLimit
-                      domain: harpia_edge
+                      domain: origami_edge
                       stage: 0
                       rate_limited_as_resource_exhausted: true
                       failure_mode_deny: false
@@ -100,13 +100,13 @@ static_resources:
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
                       providers:
-                        harpia_jwt:
-                          issuer: harpia-auth
+                        origami_jwt:
+                          issuer: origami-auth
                           audiences:
-                            - harpia-api
-                            - harpia-web
-                            - harpia-pdv
-                            - harpia-mobile
+                            - origami-api
+                            - origami-web
+                            - origami-pdv
+                            - origami-mobile
                           # Remote JWKS do auth-server (produção e dev)
                           remote_jwks:
                             http_uri:
@@ -123,7 +123,7 @@ static_resources:
                             - name: Authorization
                               value_prefix: "Bearer "
                           from_cookies:
-                            - harpia_token
+                            - origami_token
                       rules:
                         # Rotas públicas (sem JWT)
                         - match:
@@ -146,7 +146,7 @@ static_resources:
                         - match:
                             prefix: /
                           requires:
-                            provider_name: harpia_jwt
+                            provider_name: origami_jwt
 
                   # 3. CORS
                   - name: envoy.filters.http.cors
@@ -162,13 +162,13 @@ static_resources:
                 route_config:
                   name: edge_routes
                   virtual_hosts:
-                    - name: harpia_services
+                    - name: origami_services
                       domains:
                         - "*"
                       cors:
                         allow_origin_string_match:
-                          - prefix: "https://app.harpia"
-                          - prefix: "https://pdv.harpia"
+                          - prefix: "https://app.origami"
+                          - prefix: "https://pdv.origami"
                           - exact: "http://localhost:3000"
                           - exact: "http://localhost:3001"
                           - exact: "http://localhost:3002"

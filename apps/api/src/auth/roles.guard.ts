@@ -1,6 +1,6 @@
 // ============================================================
-// Roles Guard — re-export de @harpia/auth
+// Roles Guard — re-export de @origami/auth
 // ============================================================
 // Mantém compatibilidade com imports existentes
 
-export { RolesGuard } from '@harpia/auth';
+export { RolesGuard } from '@origami/auth';

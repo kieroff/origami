@@ -43,7 +43,7 @@
 
 ### Seed
 - [x] Script de seed criado em `prisma/seed.ts`
-- [x] Usuário admin criado: `admin@evania.dev`
+- [x] Usuário admin criado: `admin@origami.dev`
 - [x] Upsert implementado (evita duplicatas)
 - [x] Seed testado e funcionando
 
@@ -55,7 +55,7 @@
 - [x] Variáveis de ambiente configuradas:
   - REDIS_HOST=localhost
   - REDIS_PORT=6379
-  - REDIS_PASSWORD=evania@2025!
+  - REDIS_PASSWORD=origami@2025!
 - [x] Retry strategy implementada
 - [x] Event handlers (connect, error) configurados
 

@@ -1,5 +1,5 @@
 // ============================================================
-// @harpia/auth — Types
+// @origami/auth — Types
 // ============================================================
 
 /** JWT token payload — usado em access e refresh tokens */

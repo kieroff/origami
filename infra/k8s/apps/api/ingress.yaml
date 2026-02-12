@@ -1,8 +1,8 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: harpia-api-ingress
-  namespace: harpia
+  name: origami-api-ingress
+  namespace: origami
   annotations:
     nginx.ingress.kubernetes.io/rate-limit: "100"
     nginx.ingress.kubernetes.io/rate-limit-window: "1m"
@@ -11,16 +11,16 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - api.harpia.app
-      secretName: harpia-api-tls
+        - api.origami.app
+      secretName: origami-api-tls
   rules:
-    - host: api.harpia.app
+    - host: api.origami.app
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: harpia-api
+                name: origami-api
                 port:
                   number: 3000

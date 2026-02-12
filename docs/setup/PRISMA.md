@@ -41,7 +41,7 @@ apps/api/
 cp apps/api/.env.example apps/api/.env
 
 # Verificar DATABASE_URL
-# DATABASE_URL="postgresql://evania:evania@localhost:5432/evaniadb?schema=public"
+# DATABASE_URL="postgresql://origami:origami@localhost:5432/origamidb?schema=public"
 ```
 
 ### 2. Gerar Cliente Prisma
@@ -193,7 +193,7 @@ async transferData() {
 ```typescript
 async customQuery() {
   return this.prisma.$queryRaw`
-    SELECT * FROM users WHERE email LIKE ${'%@evania.dev'}
+    SELECT * FROM users WHERE email LIKE ${'%@origami.dev'}
   `;
 }
 ```
@@ -240,7 +240,7 @@ const post = await prisma.post.create({
     title: 'Hello World',
     content: 'My first post',
     author: {
-      connect: { email: 'admin@evania.dev' }
+      connect: { email: 'admin@origami.dev' }
     }
   }
 });

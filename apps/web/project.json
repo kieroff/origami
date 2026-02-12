@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["@repo/ui#build"],
+      "dependsOn": ["@origami/ui#build"],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": [
         "NEXT_PUBLIC_API_URL",
@@ -13,13 +13,13 @@
       ]
     },
     "dev": {
-      "dependsOn": ["@repo/ui#build"],
+      "dependsOn": ["@origami/ui#build"],
       "cache": false,
       "persistent": true
     },
     "lint": {},
     "check-types": {
-      "dependsOn": ["@repo/ui#build"]
+      "dependsOn": ["@origami/ui#build"]
     },
     "test": {
       "outputs": ["coverage/**"]

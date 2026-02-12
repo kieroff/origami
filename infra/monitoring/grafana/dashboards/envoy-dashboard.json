@@ -109,7 +109,7 @@
   "refresh": "10s",
   "schemaVersion": 39,
   "style": "dark",
-  "tags": ["envoy", "harpia", "gateway", "mesh"],
+  "tags": ["envoy", "origami", "gateway", "mesh"],
   "templating": {
     "list": []
   },
@@ -118,6 +118,6 @@
     "to": "now"
   },
   "title": "Harpia — Envoy Edge & Mesh",
-  "uid": "harpia-envoy",
+  "uid": "origami-envoy",
   "version": 1
 }

@@ -136,7 +136,7 @@ static_resources:
                       domains:
                         - api
                         - api:3000
-                        - api.harpia.svc.cluster.local
+                        - api.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -153,7 +153,7 @@ static_resources:
                       domains:
                         - bff-web
                         - bff-web:3000
-                        - bff-web.harpia.svc.cluster.local
+                        - bff-web.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -170,7 +170,7 @@ static_resources:
                       domains:
                         - bff-pdv
                         - bff-pdv:3000
-                        - bff-pdv.harpia.svc.cluster.local
+                        - bff-pdv.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -187,7 +187,7 @@ static_resources:
                       domains:
                         - bff-mobile
                         - bff-mobile:3000
-                        - bff-mobile.harpia.svc.cluster.local
+                        - bff-mobile.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -204,7 +204,7 @@ static_resources:
                       domains:
                         - notification-service
                         - notification-service:3000
-                        - notification-service.harpia.svc.cluster.local
+                        - notification-service.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -217,7 +217,7 @@ static_resources:
                       domains:
                         - audit-log-service
                         - audit-log-service:3000
-                        - audit-log-service.harpia.svc.cluster.local
+                        - audit-log-service.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -230,7 +230,7 @@ static_resources:
                       domains:
                         - file-service
                         - file-service:3000
-                        - file-service.harpia.svc.cluster.local
+                        - file-service.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /
@@ -243,7 +243,7 @@ static_resources:
                       domains:
                         - search-service
                         - search-service:3000
-                        - search-service.harpia.svc.cluster.local
+                        - search-service.origami.svc.cluster.local
                       routes:
                         - match:
                             prefix: /

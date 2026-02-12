@@ -8,8 +8,8 @@
 set -euo pipefail
 
 REGION="${1:-sa-east-1}"
-BUCKET_NAME="harpia-terraform-state"
-DYNAMO_TABLE="harpia-terraform-locks"
+BUCKET_NAME="origami-terraform-state"
+DYNAMO_TABLE="origami-terraform-locks"
 
 echo "═══════════════════════════════════════════════════"
 echo "  Harpia ERP — Terraform Bootstrap"
@@ -74,7 +74,7 @@ else
     --key-schema AttributeName=LockID,KeyType=HASH \
     --billing-mode PAY_PER_REQUEST \
     --region "$REGION" \
-    --tags Key=Project,Value=harpia Key=ManagedBy,Value=terraform
+    --tags Key=Project,Value=origami Key=ManagedBy,Value=terraform
 
   aws dynamodb wait table-exists --table-name "$DYNAMO_TABLE" --region "$REGION"
   echo "  ✓ Tabela criada"

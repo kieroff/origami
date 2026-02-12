@@ -5,7 +5,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: auth-server
-  namespace: harpia
+  namespace: origami
   labels:
     app: auth-server
 spec:

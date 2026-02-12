@@ -2,7 +2,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: envoy-edge-hpa
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-edge
 spec:

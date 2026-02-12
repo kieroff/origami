@@ -3,12 +3,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { UsersModule } from '../core/users/users.module';
-import { SessionService, TokenService } from '@harpia/auth';
+import { SessionService, TokenService } from '@origami/auth';
 import { RedisModule } from '../redis/redis.module';
 import { RedisService } from '../redis/redis.service';
-
-export const API_TOKEN_SERVICE = 'API_TOKEN_SERVICE';
-export const API_SESSION_SERVICE = 'API_SESSION_SERVICE';
+import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
 
 @Global()
 @Module({
@@ -26,7 +24,7 @@ export const API_SESSION_SERVICE = 'API_SESSION_SERVICE';
           return new TokenService(redis.getClient(), {
             privateKeyPem: privateKey,
             publicKeyPem: publicKey,
-            keyId: config.get<string>('JWT_KEY_ID', 'harpia-key-1'),
+            keyId: config.get<string>('JWT_KEY_ID', 'origami-key-1'),
           });
         }
 

@@ -1,12 +1,12 @@
 // ============================================================
-// @harpia/auth — Constants
+// @origami/auth — Constants
 // ============================================================
 
 /** Metadata keys para decorators */
-export const IS_PUBLIC_KEY = 'harpia:isPublic';
-export const ROLES_KEY = 'harpia:roles';
-export const SCOPES_KEY = 'harpia:scopes';
-export const PERMISSIONS_KEY = 'harpia:permissions';
+export const IS_PUBLIC_KEY = 'origami:isPublic';
+export const ROLES_KEY = 'origami:roles';
+export const SCOPES_KEY = 'origami:scopes';
+export const PERMISSIONS_KEY = 'origami:permissions';
 
 /** Redis key prefixes */
 export const REDIS_SESSION_PREFIX = 'session:';
@@ -45,14 +45,14 @@ export const OAUTH2_SCOPES = {
 
 /** Channels/audiences válidos */
 export const CHANNELS = {
-  WEB: 'harpia-web',
-  PDV: 'harpia-pdv',
-  MOBILE: 'harpia-mobile',
-  API: 'harpia-api',
+  WEB: 'origami-web',
+  PDV: 'origami-pdv',
+  MOBILE: 'origami-mobile',
+  API: 'origami-api',
 } as const;
 
 /** Issuer do auth server */
-export const AUTH_ISSUER = 'harpia-auth';
+export const AUTH_ISSUER = 'origami-auth';
 
 /** Algoritmo JWT */
 export const JWT_ALGORITHM = 'RS256';

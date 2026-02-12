@@ -10,7 +10,7 @@ export class AppService {
   ) {}
 
   getHello(): string {
-    return 'Harpia API is running! 🚀';
+    return 'Origami API is running! 🚀';
   }
 
   async getHealth() {

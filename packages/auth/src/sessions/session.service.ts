@@ -1,5 +1,5 @@
 // ============================================================
-// @harpia/auth — Session Service (Redis-backed)
+// @origami/auth — Session Service (Redis-backed)
 // ============================================================
 
 import { Injectable, UnauthorizedException } from '@nestjs/common';

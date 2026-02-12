@@ -2,9 +2,9 @@
 set -e
 
 FILE=$1
-CONTAINER=evania-postgres
-DB=evaniadb
-USER=evania
+CONTAINER=origami-postgres
+DB=origamidb
+USER=origami
 
 if [ -z "$FILE" ]; then
   echo "Usage: restore.sh <backup-file>"

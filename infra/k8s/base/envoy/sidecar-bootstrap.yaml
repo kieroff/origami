@@ -11,14 +11,14 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: envoy-sidecar-bootstrap
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-sidecar
     tier: mesh
 data:
   sidecar-container.yaml: |
     name: envoy-sidecar
-    image: ghcr.io/harpia/envoy-sidecar:latest
+    image: ghcr.io/origami/envoy-sidecar:latest
     ports:
       - name: mesh-inbound
         containerPort: 15006
@@ -60,4 +60,4 @@ data:
         name: envoy-sidecar-config
     - name: mesh-certs
       secret:
-        secretName: harpia-mesh-tls
+        secretName: origami-mesh-tls

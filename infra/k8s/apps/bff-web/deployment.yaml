@@ -1,32 +1,32 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: harpia-bff-web
-  namespace: harpia
+  name: origami-bff-web
+  namespace: origami
   labels:
-    app: harpia-bff-web
+    app: origami-bff-web
     tier: backend
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: harpia-bff-web
+      app: origami-bff-web
   template:
     metadata:
       labels:
-        app: harpia-bff-web
+        app: origami-bff-web
         tier: backend
     spec:
       containers:
         - name: bff-web
-          image: ghcr.io/harpia/bff-web:latest
+          image: ghcr.io/origami/bff-web:latest
           ports:
             - containerPort: 3001
           env:
             - name: PORT
               value: "3001"
             - name: API_URL
-              value: "http://harpia-api:3000"
+              value: "http://origami-api:3000"
           resources:
             requests:
               cpu: 50m

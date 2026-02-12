@@ -1,7 +1,40 @@
-﻿generator client {
+generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  password   String
+  username   String?  @unique
+  role       String   @default("USER")
+  first_name String?
+  last_name  String?
+  active     Boolean  @default(true)
+  created_by String?
+  updated_by String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("users")
+}
+
+model ShortLink {
+  id        String    @id @default(uuid())
+  slug      String    @unique
+  targetUrl String    @map("target_url")
+  expiresAt DateTime? @map("expires_at")
+  isActive  Boolean   @default(true) @map("is_active")
+  hits      Int       @default(0)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@map("short_links")
+  @@index([slug])
+  @@index([isActive, expiresAt])
 }

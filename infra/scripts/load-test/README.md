@@ -1,4 +1,4 @@
-# Load Testing — Harpia ERP
+# Load Testing — Origami ERP
 
 ## Pré-requisitos
 
@@ -13,7 +13,7 @@
 k6 run api-load-test.js
 
 # Com URL customizada
-k6 run -e API_URL=https://api.harpia.app/api/v1 api-load-test.js
+k6 run -e API_URL=https://api.origami.app/api/v1 api-load-test.js
 
 # Exportar para Grafana Cloud
 k6 run --out cloud api-load-test.js

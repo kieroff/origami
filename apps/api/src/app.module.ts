@@ -9,9 +9,9 @@ import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './core/users/users.module';
-import { JwtAuthGuard, RolesGuard, ScopesGuard } from '@harpia/auth';
+import { LinksModule } from './links/links.module';
+import { JwtAuthGuard, RolesGuard, ScopesGuard } from '@origami/auth';
 import { RequestIdMiddleware } from './config/request-id.middleware';
-import { QueueModule } from './queue/queue.module';
 
 @Module({
   imports: [
@@ -41,7 +41,7 @@ import { QueueModule } from './queue/queue.module';
     RedisModule,
     AuthModule,
     UsersModule,
-    QueueModule,
+    LinksModule,
   ],
   controllers: [AppController],
   providers: [

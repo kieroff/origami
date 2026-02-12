@@ -1,5 +1,5 @@
 // ============================================================
-// @harpia/auth — Guards
+// @origami/auth — Guards
 // ============================================================
 
 import {
@@ -15,8 +15,8 @@ import {
   ROLES_KEY,
   SCOPES_KEY,
 } from '../constants.js';
-import type { TokenService } from '../tokens/token.service.js';
-import type { SessionService } from '../sessions/session.service.js';
+import { TokenService } from '../tokens/token.service.js';
+import { SessionService } from '../sessions/session.service.js';
 import type { AuthenticatedUser } from '../types.js';
 
 /**
@@ -92,7 +92,7 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     // Cookie fallback
-    const cookieToken = request.cookies?.harpia_token;
+    const cookieToken = request.cookies?.origami_token;
     if (cookieToken) return cookieToken;
 
     // Query param fallback (para WebSocket upgrade)

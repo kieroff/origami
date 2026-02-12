@@ -56,12 +56,12 @@ subjectAltName = @alt_names
 [alt_names]
 DNS.1 = localhost
 DNS.2 = envoy-edge
-DNS.3 = *.harpia.app
-DNS.4 = api.harpia.app
-DNS.5 = web.harpia.app
-DNS.6 = pdv.harpia.app
-DNS.7 = mobile.harpia.app
-DNS.8 = envoy-edge.harpia.svc.cluster.local
+DNS.3 = *.origami.app
+DNS.4 = api.origami.app
+DNS.5 = web.origami.app
+DNS.6 = pdv.origami.app
+DNS.7 = mobile.origami.app
+DNS.8 = envoy-edge.origami.svc.cluster.local
 IP.1 = 127.0.0.1
 IP.2 = 0.0.0.0
 EOF
@@ -100,7 +100,7 @@ C = BR
 ST = SP
 O = Harpia ERP
 OU = Service Mesh
-CN = harpia-sidecar
+CN = origami-sidecar
 
 [v3_req]
 basicConstraints = CA:FALSE
@@ -120,7 +120,7 @@ DNS.8 = search-service
 DNS.9 = decision-service
 DNS.10 = data-lifecycle-service
 DNS.11 = sharing-service
-DNS.12 = *.harpia.svc.cluster.local
+DNS.12 = *.origami.svc.cluster.local
 IP.1 = 127.0.0.1
 EOF
 

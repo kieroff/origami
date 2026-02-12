@@ -1,5 +1,5 @@
 // ============================================================
-// Auth Decorators — re-export de @harpia/auth
+// Auth Decorators — re-export de @origami/auth
 // ============================================================
 // Mantém compatibilidade com imports existentes
 
@@ -13,4 +13,4 @@ export {
   CurrentUser,
   SessionId,
   Channel,
-} from '@harpia/auth';
+} from '@origami/auth';

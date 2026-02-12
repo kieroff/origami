@@ -2,9 +2,9 @@ import { Injectable, Inject, UnauthorizedException, Logger } from '@nestjs/commo
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../core/users/users.service';
-import { TokenService, SessionService } from '@harpia/auth';
-import type { TokenResponse } from '@harpia/auth';
-import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.module';
+import { TokenService, SessionService } from '@origami/auth';
+import type { TokenResponse } from '@origami/auth';
+import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
 
 @Injectable()
 export class AuthService {
@@ -56,7 +56,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const audience = context.channel ?? 'harpia-api';
+    const audience = context.channel ?? 'origami-api';
 
     // Criar sessão
     const session = await this.sessionService.create({
@@ -93,8 +93,8 @@ export class AuthService {
     password: string,
     context: { ip?: string; userAgent?: string; channel?: string },
   ): Promise<TokenResponse> {
-    const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'harpia_web');
-    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'harpia-web-secret-dev-only');
+    const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'origami_web');
+    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'origami-web-secret-dev-only');
 
     const response = await fetch(`${this.authServerUrl}/auth/oauth2/token`, {
       method: 'POST',
@@ -177,8 +177,8 @@ export class AuthService {
     refreshToken: string,
     context: { ip?: string; userAgent?: string; channel?: string },
   ): Promise<TokenResponse> {
-    const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'harpia_web');
-    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'harpia-web-secret-dev-only');
+    const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'origami_web');
+    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'origami-web-secret-dev-only');
 
     const response = await fetch(`${this.authServerUrl}/auth/oauth2/token`, {
       method: 'POST',

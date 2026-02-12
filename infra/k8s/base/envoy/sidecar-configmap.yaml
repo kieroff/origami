@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: envoy-sidecar-config
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-sidecar
     tier: mesh

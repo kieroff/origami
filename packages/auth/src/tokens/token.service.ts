@@ -1,5 +1,5 @@
 // ============================================================
-// @harpia/auth — Token Service (RS256 JWT + revogação)
+// @origami/auth — Token Service (RS256 JWT + revogação)
 // ============================================================
 
 import { Injectable } from '@nestjs/common';
@@ -46,7 +46,7 @@ export class TokenService {
   ) {
     this.privateKeyPem = options.privateKeyPem;
     this.publicKeyPem = options.publicKeyPem;
-    this.keyId = options.keyId ?? 'harpia-key-1';
+    this.keyId = options.keyId ?? 'origami-key-1';
     this.accessTtl = options.accessTokenTtl ?? DEFAULT_ACCESS_TOKEN_TTL;
     this.refreshTtl = options.refreshTokenTtl ?? DEFAULT_REFRESH_TOKEN_TTL;
     this.issuer = options.issuer ?? AUTH_ISSUER;

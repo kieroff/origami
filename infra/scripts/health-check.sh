@@ -21,10 +21,8 @@ check_container_health() {
 
 # Lista de containers para verificar
 declare -A CONTAINERS=(
-    ["evania-postgres"]="PostgreSQL"
-    ["evania-redis"]="Redis"
-    ["evania-vault"]="Vault"
-    ["evania-mailhog"]="MailHog"
+    ["origami-postgres"]="PostgreSQL"
+    ["origami-redis"]="Redis"
 )
 
 # Verificar se os containers estão rodando
@@ -73,8 +71,6 @@ if [ "$all_healthy" = true ]; then
     echo "📋 Status dos serviços:"
     echo "  🐘 PostgreSQL: http://localhost:5432"
     echo "  🔴 Redis:      redis://localhost:6379"
-    echo "  🔐 Vault:      http://localhost:8200 (token: dev-root)"
-    echo "  📧 MailHog:    http://localhost:8025"
     echo ""
     echo "🚀 Ambiente pronto para desenvolvimento!"
     exit 0

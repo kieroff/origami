@@ -5,7 +5,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: auth-server
-  namespace: harpia
+  namespace: origami
   labels:
     app: auth-server
     tier: auth
@@ -23,7 +23,7 @@ spec:
       serviceAccountName: auth-server
       containers:
         - name: auth-server
-          image: harpia/auth-server:latest
+          image: origami/auth-server:latest
           ports:
             - containerPort: 4000
               protocol: TCP

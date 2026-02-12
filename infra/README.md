@@ -6,8 +6,8 @@ Configuração de infraestrutura local para desenvolvimento com automação comp
 
 | Serviço | Porta | Credenciais | Interface Web |
 |---------|-------|-------------|---------------|
-| **PostgreSQL** | 5432 | `evania` / `evania` | - |
-| **Redis** | 6379 | Senha: `evania@2025!` | - |
+| **PostgreSQL** | 5432 | `origami` / `origami` | - |
+| **Redis** | 6379 | Senha: `origami@2025!` | - |
 | **Vault** | 8200 | Token: `dev-root` | http://localhost:8200 |
 | **MailHog** | 1025 (SMTP)<br>8025 (Web) | - | http://localhost:8025 |
 
@@ -61,7 +61,7 @@ pnpm infra:health
 pnpm db:backup
 
 # Restaurar backup
-pnpm db:restore infra/backup/postgres/evania_20260109_120000.dump
+pnpm db:restore infra/backup/postgres/origami_20260109_120000.dump
 ```
 
 ## 🏥 Healthchecks
@@ -120,10 +120,10 @@ cd infra && docker-compose logs -f postgres
 cd infra && docker-compose restart redis
 
 # Entrar no container PostgreSQL
-docker exec -it evania-postgres psql -U evania -d evaniadb
+docker exec -it origami-postgres psql -U origami -d origamidb
 
 # Entrar no container Redis
-docker exec -it evania-redis redis-cli
+docker exec -it origami-redis redis-cli
 ```
 
 ## 📝 Notas

@@ -17,7 +17,6 @@ import { UpdateUserDto } from './dto/update.users.dto';
 import { ResponseUsersDto } from './dto/response.users.dto';
 import { Role } from '../common/enums';
 import * as bcrypt from 'bcrypt';
-import { ApiQuery } from '@nestjs/swagger';
 import { Roles } from '../../auth/decorators';
 
 @Controller('users')
@@ -50,12 +49,6 @@ export class UsersController {
   }
 
   @Get()
-  @ApiQuery({
-    name: 'orderBy',
-    required: false,
-    description: 'Field to order by',
-    enum: ['id', 'username', 'email', 'first_name', 'last_name', 'role', 'created_at', 'updated_at'],
-  })
   async findAll(@Query('orderBy') orderBy: string = 'created_at'): Promise<ResponseUsersDto[]> {
     const validOrderFields = [
       'id', 'username', 'email', 'first_name', 'last_name', 'role', 'created_at', 'updated_at',

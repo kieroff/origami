@@ -1,33 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: harpia-api
-  namespace: harpia
+  name: origami-api
+  namespace: origami
   labels:
-    app: harpia-api
+    app: origami-api
     tier: backend
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: harpia-api
+      app: origami-api
   template:
     metadata:
       labels:
-        app: harpia-api
+        app: origami-api
         tier: backend
     spec:
       containers:
         - name: api
-          image: ghcr.io/harpia/api:latest
+          image: ghcr.io/origami/api:latest
           ports:
             - containerPort: 3000
               protocol: TCP
           envFrom:
             - secretRef:
-                name: harpia-api-secrets
+                name: origami-api-secrets
             - configMapRef:
-                name: harpia-api-config
+                name: origami-api-config
           resources:
             requests:
               cpu: 100m

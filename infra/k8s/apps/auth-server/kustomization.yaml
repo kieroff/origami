@@ -15,5 +15,5 @@ resources:
 
 commonLabels:
   app.kubernetes.io/name: auth-server
-  app.kubernetes.io/part-of: harpia
+  app.kubernetes.io/part-of: origami
   app.kubernetes.io/managed-by: kustomize

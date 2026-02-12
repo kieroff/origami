@@ -3,10 +3,10 @@
 # ============================================================
 # Usado pelo envoyproxy/ratelimit para políticas distribuídas
 # Backend: Redis
-# Domain: harpia_edge (mapeado no envoy-edge.yaml)
+# Domain: origami_edge (mapeado no envoy-edge.yaml)
 # ============================================================
 
-domain: harpia_edge
+domain: origami_edge
 descriptors:
   # ── Global: por IP ─────────────────────────────────
   - key: remote_address

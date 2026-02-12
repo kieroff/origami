@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: envoy-edge-netpol
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-edge
 spec:
@@ -49,7 +49,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: mesh-internal-only
-  namespace: harpia
+  namespace: origami
   labels:
     tier: mesh
 spec:

@@ -75,9 +75,9 @@
   ],
   "refresh": "10s",
   "schemaVersion": 39,
-  "tags": ["harpia", "api"],
+  "tags": ["origami", "api"],
   "templating": { "list": [] },
   "time": { "from": "now-1h", "to": "now" },
   "title": "Harpia API Overview",
-  "uid": "harpia-api-overview"
+  "uid": "origami-api-overview"
 }

@@ -2,7 +2,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: envoy-edge-pdb
-  namespace: harpia
+  namespace: origami
   labels:
     app: envoy-edge
 spec:
