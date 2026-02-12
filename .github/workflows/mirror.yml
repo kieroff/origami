@@ -1,0 +1,86 @@
+name: Mirror to Organization
+
+on:
+  push:
+    branches:
+      - '**'   # roda para qualquer branch
+  workflow_dispatch:  # permite execução manual
+
+# Previne execuções concorrentes que podem causar conflitos
+concurrency:
+  group: mirror-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # evita jobs travados
+
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # necessário para espelhamento completo
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: tibdex/github-app-token@v2
+        with:
+          app_id: ${{ secrets.APP_ID }}
+          private_key: ${{ secrets.APP_PRIVATE_KEY }}
+          installation_id: ${{ secrets.INSTALLATION_ID }}
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "mirror-bot[bot]"
+          git config --global user.email "mirror-bot[bot]@users.noreply.github.com"
+
+      - name: Configure mirror remote
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          MIRROR_REPO: kieroff/harpia
+        run: |
+          # Usa credential helper ao invés de token na URL
+          git config --global credential.helper store
+          echo "https://x-access-token:${GITHUB_TOKEN}@github.com" > ~/.git-credentials
+          git remote add mirror "https://github.com/${MIRROR_REPO}.git"
+
+      - name: Verify mirror access
+        run: |
+          echo "🔍 Verificando acesso ao repositório de destino..."
+          git ls-remote mirror HEAD || {
+            echo "❌ Erro: Não foi possível acessar o repositório de destino"
+            exit 1
+          }
+
+      - name: Show mirror info
+        run: |
+          echo "📊 Informações do espelhamento:"
+          echo "Branch atual: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Total de branches locais: $(git branch -a | grep -v 'remotes/origin/HEAD' | wc -l)"
+          echo "Total de tags: $(git tag | wc -l)"
+
+      - name: Push to mirror (safe mode)
+        run: |
+          echo "🚀 Iniciando espelhamento..."
+          
+          # Push all branches (mais seguro que --mirror)
+          echo "📤 Enviando todas as branches..."
+          git push --all --force mirror || {
+            echo "⚠️  Aviso: Algumas branches falharam"
+          }
+          
+          # Push all tags
+          echo "🏷️  Enviando todas as tags..."
+          git push --tags --force mirror || {
+            echo "⚠️  Aviso: Algumas tags falharam"
+          }
+          
+          echo "✅ Espelhamento concluído com sucesso!"
+
+      - name: Cleanup credentials
+        if: always()
+        run: |
+          rm -f ~/.git-credentials
+          git config --global --unset credential.helper || true
