@@ -37,7 +37,10 @@ export class LinksRepository {
     return { data, total };
   }
 
-  async update(id: string, data: Prisma.ShortLinkUpdateInput): Promise<ShortLink> {
+  async update(
+    id: string,
+    data: Prisma.ShortLinkUpdateInput,
+  ): Promise<ShortLink> {
     return this.prisma.shortLink.update({ where: { id }, data });
   }
 

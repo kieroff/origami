@@ -7,11 +7,16 @@ import {
 import { LinksRepository } from './links.repository';
 import { RedisService } from '../redis/redis.service';
 import type { ShortLink } from '@prisma/client';
-import type { CreateLinkDto, UpdateLinkDto, ListLinksQuery } from './dto/link.schema';
+import type {
+  CreateLinkDto,
+  UpdateLinkDto,
+  ListLinksQuery,
+} from './dto/link.schema';
 
 /** Gera slug aleatório URL-safe */
 function generateSlug(length = 7): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+  const chars =
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
   let slug = '';
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);
@@ -118,9 +123,12 @@ export class LinksService {
     const link = await this.repo.update(id, {
       targetUrl: dto.targetUrl,
       isActive: dto.isActive,
-      expiresAt: dto.expiresAt !== undefined
-        ? (dto.expiresAt ? new Date(dto.expiresAt) : null)
-        : undefined,
+      expiresAt:
+        dto.expiresAt !== undefined
+          ? dto.expiresAt
+            ? new Date(dto.expiresAt)
+            : null
+          : undefined,
     });
 
     // Invalidar e re-cachear
@@ -154,7 +162,10 @@ export class LinksService {
       if (data.expiresAt && new Date(data.expiresAt) < new Date()) return null;
 
       // Incrementar hits fire-and-forget
-      this.redis.getClient().incr(`hits:${slug}`).catch(() => {});
+      this.redis
+        .getClient()
+        .incr(`hits:${slug}`)
+        .catch(() => {});
       return { targetUrl: data.targetUrl };
     }
 

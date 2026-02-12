@@ -12,6 +12,9 @@
     "zod": "^3.24.4"
   },
   "devDependencies": {
+    "@origami/eslint-config": "workspace:*",
+    "@origami/typescript-config": "workspace:*",
+    "eslint": "^9.39.1",
     "typescript": "^5.7.3"
   }
 }

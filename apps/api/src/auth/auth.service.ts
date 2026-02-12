@@ -1,4 +1,9 @@
-import { Injectable, Inject, UnauthorizedException, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  Inject,
+  UnauthorizedException,
+  Logger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../core/users/users.service';
@@ -14,10 +19,15 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly config: ConfigService,
-    @Inject(API_TOKEN_SERVICE) private readonly tokenService: TokenService | null,
-    @Inject(API_SESSION_SERVICE) private readonly sessionService: SessionService,
+    @Inject(API_TOKEN_SERVICE)
+    private readonly tokenService: TokenService | null,
+    @Inject(API_SESSION_SERVICE)
+    private readonly sessionService: SessionService,
   ) {
-    this.authServerUrl = this.config.get<string>('AUTH_SERVER_URL', 'http://localhost:4000');
+    this.authServerUrl = this.config.get<string>(
+      'AUTH_SERVER_URL',
+      'http://localhost:4000',
+    );
   }
 
   /**
@@ -94,7 +104,10 @@ export class AuthService {
     context: { ip?: string; userAgent?: string; channel?: string },
   ): Promise<TokenResponse> {
     const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'origami_web');
-    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'origami-web-secret-dev-only');
+    const clientSecret = this.config.get<string>(
+      'OAUTH2_CLIENT_SECRET',
+      'origami-web-secret-dev-only',
+    );
 
     const response = await fetch(`${this.authServerUrl}/auth/oauth2/token`, {
       method: 'POST',
@@ -128,15 +141,12 @@ export class AuthService {
     context: { ip?: string; userAgent?: string; channel?: string } = {},
   ): Promise<TokenResponse> {
     if (this.tokenService) {
-      return this.refreshLocal(refreshToken, context);
+      return this.refreshLocal(refreshToken);
     }
     return this.refreshViaAuthServer(refreshToken, context);
   }
 
-  private async refreshLocal(
-    refreshToken: string,
-    context: { ip?: string; userAgent?: string; channel?: string },
-  ): Promise<TokenResponse> {
+  private async refreshLocal(refreshToken: string): Promise<TokenResponse> {
     try {
       const payload = await this.tokenService!.verify(refreshToken);
       const user = await this.usersService.findByEmail(payload.email);
@@ -178,7 +188,10 @@ export class AuthService {
     context: { ip?: string; userAgent?: string; channel?: string },
   ): Promise<TokenResponse> {
     const clientId = this.config.get<string>('OAUTH2_CLIENT_ID', 'origami_web');
-    const clientSecret = this.config.get<string>('OAUTH2_CLIENT_SECRET', 'origami-web-secret-dev-only');
+    const clientSecret = this.config.get<string>(
+      'OAUTH2_CLIENT_SECRET',
+      'origami-web-secret-dev-only',
+    );
 
     const response = await fetch(`${this.authServerUrl}/auth/oauth2/token`, {
       method: 'POST',

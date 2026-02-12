@@ -27,7 +27,12 @@ export class QueueService implements OnModuleDestroy {
     return this.queues.get(name)!;
   }
 
-  async addJob<T>(queueName: string, jobName: string, data: T, opts?: any): Promise<Job<T>> {
+  async addJob<T>(
+    queueName: string,
+    jobName: string,
+    data: T,
+    opts?: any,
+  ): Promise<Job<T>> {
     const queue = this.getQueue(queueName);
     return queue.add(jobName, data, opts);
   }
@@ -45,7 +50,9 @@ export class QueueService implements OnModuleDestroy {
     });
 
     worker.on('failed', (job, err) => {
-      this.logger.error(`Job ${job?.id} failed on queue ${queueName}: ${err.message}`);
+      this.logger.error(
+        `Job ${job?.id} failed on queue ${queueName}: ${err.message}`,
+      );
     });
 
     this.workers.set(queueName, worker);

@@ -30,7 +30,10 @@ export class AppService {
     try {
       const dbStart = Date.now();
       await this.prisma.$queryRaw`SELECT 1`;
-      health.services.database = { status: 'connected', latency: Date.now() - dbStart };
+      health.services.database = {
+        status: 'connected',
+        latency: Date.now() - dbStart,
+      };
     } catch {
       health.services.database = { status: 'disconnected', latency: 0 };
       health.status = 'degraded';

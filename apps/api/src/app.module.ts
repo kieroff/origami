@@ -27,7 +27,10 @@ import { RequestIdMiddleware } from './config/request-id.middleware';
           level: config.get<string>('LOG_LEVEL', 'info'),
           transport:
             config.get<string>('NODE_ENV') !== 'production'
-              ? { target: 'pino-pretty', options: { colorize: true, singleLine: true } }
+              ? {
+                  target: 'pino-pretty',
+                  options: { colorize: true, singleLine: true },
+                }
               : undefined,
           redact: ['req.headers.authorization', 'req.headers.cookie'],
           genReqId: (req: any) => req.headers['x-request-id'],

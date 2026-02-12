@@ -27,7 +27,9 @@ export class UsersService {
       username,
     );
     if (existingUser) {
-      throw new BadRequestException('User already exists with email or username.');
+      throw new BadRequestException(
+        'User already exists with email or username.',
+      );
     }
     createUserDto.username = username;
     createUserDto.created_by = 'system';
@@ -92,7 +94,10 @@ export class UsersService {
   }
 
   async matchUserByData(email: string, username: string) {
-    const matchedUsers = await this.usersRepository.matchUserByData(email, username);
+    const matchedUsers = await this.usersRepository.matchUserByData(
+      email,
+      username,
+    );
     return matchedUsers.map((user) => this.formatUserDate(user));
   }
 
