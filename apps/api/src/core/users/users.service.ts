@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create.users.dto';
 import { UpdateUserDto } from './dto/update.users.dto';
 import { UsersRepository } from './users.repository';
@@ -22,14 +18,9 @@ export class UsersService {
       username = email.split('@')[0].toLowerCase();
     }
 
-    const existingUser = await this.usersRepository.userAlreadyExists(
-      email,
-      username,
-    );
+    const existingUser = await this.usersRepository.userAlreadyExists(email, username);
     if (existingUser) {
-      throw new BadRequestException(
-        'User already exists with email or username.',
-      );
+      throw new BadRequestException('User already exists with email or username.');
     }
     createUserDto.username = username;
     createUserDto.created_by = 'system';
@@ -94,10 +85,7 @@ export class UsersService {
   }
 
   async matchUserByData(email: string, username: string) {
-    const matchedUsers = await this.usersRepository.matchUserByData(
-      email,
-      username,
-    );
+    const matchedUsers = await this.usersRepository.matchUserByData(email, username);
     return matchedUsers.map((user) => this.formatUserDate(user));
   }
 

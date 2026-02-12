@@ -37,7 +37,8 @@ export function initTelemetry(serviceName: string, serviceVersion = '1.0.0') {
   sdk.start();
 
   process.on('SIGTERM', () => {
-    sdk.shutdown()
+    sdk
+      .shutdown()
       .then(() => console.log('OpenTelemetry SDK shut down'))
       .catch((err) => console.error('Error shutting down OTel SDK', err))
       .finally(() => process.exit(0));

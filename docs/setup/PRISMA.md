@@ -151,26 +151,26 @@ export class UsersService {
 
   async findOne(id: string) {
     return this.prisma.user.findUnique({
-      where: { id }
+      where: { id },
     });
   }
 
   async create(data: CreateUserDto) {
     return this.prisma.user.create({
-      data
+      data,
     });
   }
 
   async update(id: string, data: UpdateUserDto) {
     return this.prisma.user.update({
       where: { id },
-      data
+      data,
     });
   }
 
   async remove(id: string) {
     return this.prisma.user.delete({
-      where: { id }
+      where: { id },
     });
   }
 }
@@ -240,9 +240,9 @@ const post = await prisma.post.create({
     title: 'Hello World',
     content: 'My first post',
     author: {
-      connect: { email: 'admin@origami.dev' }
-    }
-  }
+      connect: { email: 'admin@origami.dev' },
+    },
+  },
 });
 ```
 
@@ -252,8 +252,8 @@ const post = await prisma.post.create({
 // O tipo já está disponível automaticamente
 const posts = await this.prisma.post.findMany({
   include: {
-    author: true
-  }
+    author: true,
+  },
 });
 ```
 

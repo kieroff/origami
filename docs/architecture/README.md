@@ -39,18 +39,18 @@ O Harpia ERP utiliza uma arquitetura de microsserviços com as seguintes camadas
 
 ## Stack Tecnológico
 
-| Camada | Tecnologia |
-|--------|-----------|
-| API Gateway | NestJS 11 + Prisma 6 |
-| BFFs | NestJS 11 (thin facades) |
-| Frontend Web | Next.js 16 + React 19 |
-| Frontend Mobile | React Native 0.81 + Expo 54 |
-| Comunicação | tRPC 11 (typesafe) + NATS (events) |
-| Filas | BullMQ 5 (Redis-backed) |
-| Auth | JWT + bcrypt + RBAC |
-| Observabilidade | Pino + OpenTelemetry + Grafana + Jaeger |
-| CI/CD | GitHub Actions + Docker + K8s |
-| Infra | PostgreSQL 16, Redis 7, Vault 1.15, NATS |
+| Camada          | Tecnologia                               |
+| --------------- | ---------------------------------------- |
+| API Gateway     | NestJS 11 + Prisma 6                     |
+| BFFs            | NestJS 11 (thin facades)                 |
+| Frontend Web    | Next.js 16 + React 19                    |
+| Frontend Mobile | React Native 0.81 + Expo 54              |
+| Comunicação     | tRPC 11 (typesafe) + NATS (events)       |
+| Filas           | BullMQ 5 (Redis-backed)                  |
+| Auth            | JWT + bcrypt + RBAC                      |
+| Observabilidade | Pino + OpenTelemetry + Grafana + Jaeger  |
+| CI/CD           | GitHub Actions + Docker + K8s            |
+| Infra           | PostgreSQL 16, Redis 7, Vault 1.15, NATS |
 
 ## Princípios
 

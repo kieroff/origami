@@ -25,9 +25,7 @@ export class UsersController {
 
   @Roles('ADMIN', 'MANAGER')
   @Post()
-  async create(
-    @Body() createUserDto: CreateUserDto,
-  ): Promise<ResponseUsersDto> {
+  async create(@Body() createUserDto: CreateUserDto): Promise<ResponseUsersDto> {
     const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
     const newUserDto = { ...createUserDto, password: hashedPassword };
 
@@ -43,9 +41,7 @@ export class UsersController {
           `User already exists but is not active. Activate and update it: ${JSON.stringify(existingUser)}`,
         );
       }
-      throw new BadRequestException(
-        'User already exists. Try update it instead',
-      );
+      throw new BadRequestException('User already exists. Try update it instead');
     }
 
     const createdUser = await this.usersService.create(newUserDto);
@@ -53,9 +49,7 @@ export class UsersController {
   }
 
   @Get()
-  async findAll(
-    @Query('orderBy') orderBy: string = 'created_at',
-  ): Promise<ResponseUsersDto[]> {
+  async findAll(@Query('orderBy') orderBy: string = 'created_at'): Promise<ResponseUsersDto[]> {
     const validOrderFields = [
       'id',
       'username',
@@ -75,9 +69,7 @@ export class UsersController {
   }
 
   @Get(':id')
-  async findById(
-    @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ResponseUsersDto> {
+  async findById(@Param('id', ParseUUIDPipe) id: string): Promise<ResponseUsersDto> {
     const user = await this.usersService.findById(id);
     return this.toResponseDto(user);
   }
@@ -99,10 +91,7 @@ export class UsersController {
 
   @Roles('ADMIN', 'MANAGER')
   @Delete(':id')
-  async remove(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Query('softDelete') softDelete?: string,
-  ) {
+  async remove(@Param('id', ParseUUIDPipe) id: string, @Query('softDelete') softDelete?: string) {
     const isPermanent = softDelete === 'false';
     await this.usersService.delete(id, isPermanent);
     return { message: `User ID ${id} deleted successfully` };

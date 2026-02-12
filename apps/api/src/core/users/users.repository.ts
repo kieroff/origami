@@ -55,11 +55,7 @@ export class UsersRepository {
     return this.prisma.user.update({ where: { id }, data });
   }
 
-  async delete(
-    id: string,
-    softDelete: boolean,
-    currentUser: string,
-  ): Promise<void> {
+  async delete(id: string, softDelete: boolean, currentUser: string): Promise<void> {
     if (softDelete) {
       await this.prisma.user.update({
         where: { id },

@@ -5,16 +5,19 @@ API backend do projeto Origami construída com NestJS, Prisma e Redis.
 ## 🚀 Setup Rápido
 
 ### 1. Instalar dependências
+
 ```bash
 pnpm install
 ```
 
 ### 2. Configurar variáveis de ambiente
+
 ```bash
 cp .env.example .env
 ```
 
 ### 3. Subir infraestrutura (Docker)
+
 ```bash
 cd ../../infra
 docker-compose up -d
@@ -24,6 +27,7 @@ cd ../apps/api
 ```
 
 ### 4. Rodar migrations do Prisma
+
 ```bash
 pnpm prisma:generate
 pnpm prisma:migrate
@@ -31,6 +35,7 @@ pnpm prisma:seed
 ```
 
 ### 5. Iniciar servidor de desenvolvimento
+
 ```bash
 pnpm dev
 ```
@@ -61,6 +66,7 @@ pnpm prisma:seed
 ```
 
 ### Estrutura
+
 - Schema: `prisma/schema.prisma`
 - Migrations: `prisma/migrations/`
 - Seed: `prisma/seed.ts`
@@ -101,6 +107,7 @@ src/
 Ver [.env.example](.env.example) para todas as variáveis disponíveis.
 
 Principais:
+
 - `DATABASE_URL` - Connection string do Postgres
 - `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` - Configuração Redis
 - `PORT` - Porta do servidor (padrão: 3000)
@@ -110,14 +117,17 @@ Principais:
 - [NestJS](https://docs.nestjs.com/)
 - [Prisma](https://www.prisma.io/docs/)
 - [ioredis](https://github.com/redis/ioredis)
-$ pnpm run test
+  $ pnpm run test
 
 # e2e tests
+
 $ pnpm run test:e2e
 
 # test coverage
+
 $ pnpm run test:cov
-```
+
+````
 
 ## Deployment
 
@@ -128,7 +138,7 @@ If you are looking for a cloud-based platform to deploy your NestJS application,
 ```bash
 $ pnpm install -g @nestjs/mau
 $ mau deploy
-```
+````
 
 With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 

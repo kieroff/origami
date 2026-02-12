@@ -11,6 +11,7 @@
 ## 🗄️ Prisma ORM
 
 ### Configuração
+
 - [x] Schema criado em `prisma/schema.prisma`
 - [x] Model User definido
 - [x] Generator configurado (prisma-client-js)
@@ -18,6 +19,7 @@
 - [x] DATABASE_URL definida no `.env`
 
 ### Scripts
+
 - [x] `prisma:generate` - Gerar cliente
 - [x] `prisma:migrate` - Criar/aplicar migrations
 - [x] `prisma:migrate:deploy` - Deploy migrations (produção)
@@ -30,6 +32,7 @@
 - [x] `db:setup` - Setup completo automatizado
 
 ### Integração NestJS
+
 - [x] PrismaService criado com lifecycle hooks
 - [x] PrismaModule global configurado
 - [x] Conexão automática no onModuleInit
@@ -37,11 +40,13 @@
 - [x] Log de conexão implementado
 
 ### Migrations
+
 - [x] Migration inicial criada: `20260109212338_init`
 - [x] Tabela `users` criada no banco
 - [x] Índices e constraints aplicados
 
 ### Seed
+
 - [x] Script de seed criado em `prisma/seed.ts`
 - [x] Usuário admin criado: `admin@origami.dev`
 - [x] Upsert implementado (evita duplicatas)
@@ -50,6 +55,7 @@
 ## 🔴 Redis
 
 ### Configuração
+
 - [x] RedisService criado com lifecycle hooks
 - [x] RedisModule global configurado
 - [x] Variáveis de ambiente configuradas:
@@ -60,6 +66,7 @@
 - [x] Event handlers (connect, error) configurados
 
 ### Métodos
+
 - [x] `getClient()` - Acesso ao cliente Redis
 - [x] `get(key)` - Buscar valor
 - [x] `set(key, value, ttl?)` - Salvar com TTL opcional
@@ -69,6 +76,7 @@
 ## 🔧 Configuração
 
 ### Arquivos de Ambiente
+
 - [x] `.env.example` criado com todas as variáveis
 - [x] `.env` criado e configurado
 - [x] DATABASE_URL correto para PostgreSQL local
@@ -77,6 +85,7 @@
 - [x] Configuração SMTP (MailHog) definida
 
 ### AppModule
+
 - [x] ConfigModule configurado como global
 - [x] PrismaModule importado
 - [x] RedisModule importado
@@ -85,12 +94,14 @@
 ## 🧪 Testes Executados
 
 ### Prisma
+
 - [x] `prisma generate` - ✅ Cliente gerado com sucesso
 - [x] `prisma migrate dev` - ✅ Migration aplicada
 - [x] `prisma seed` - ✅ Usuário admin criado
 - [x] Conexão com banco - ✅ Logs confirmam conexão
 
 ### API
+
 - [x] Compilação TypeScript - ✅ 0 erros
 - [x] Inicialização NestJS - ✅ Todos módulos carregados
 - [x] PrismaModule - ✅ Inicializado
@@ -98,6 +109,7 @@
 - [x] ConfigModule - ✅ Carregando variáveis
 
 ### Infraestrutura
+
 - [x] PostgreSQL - ✅ Healthy e conectado
 - [x] Redis - ✅ Healthy e conectado
 - [x] Vault - ✅ Healthy
@@ -105,7 +117,7 @@
 
 ## 📁 Estrutura Final
 
-```
+````
 apps/api/
 ├── prisma/
 │   ├── schema.prisma           ✅ Schema configurado
@@ -138,9 +150,10 @@ apps/api/
    ```bash
    cd apps/api
    pnpm dev
-   ```
+````
 
 2. **Ver dados no Prisma Studio:**
+
    ```bash
    pnpm prisma:studio
    ```
@@ -151,9 +164,10 @@ apps/api/
    - Cliente é gerado automaticamente
 
 4. **Usar no código:**
+
    ```typescript
    constructor(private prisma: PrismaService) {}
-   
+
    async getUsers() {
      return this.prisma.user.findMany();
    }

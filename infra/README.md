@@ -4,12 +4,12 @@ Configuração de infraestrutura local para desenvolvimento com automação comp
 
 ## 📦 Serviços Disponíveis
 
-| Serviço | Porta | Credenciais | Interface Web |
-|---------|-------|-------------|---------------|
-| **PostgreSQL** | 5432 | `origami` / `origami` | - |
-| **Redis** | 6379 | Senha: `origami@2025!` | - |
-| **Vault** | 8200 | Token: `dev-root` | http://localhost:8200 |
-| **MailHog** | 1025 (SMTP)<br>8025 (Web) | - | http://localhost:8025 |
+| Serviço        | Porta                     | Credenciais            | Interface Web         |
+| -------------- | ------------------------- | ---------------------- | --------------------- |
+| **PostgreSQL** | 5432                      | `origami` / `origami`  | -                     |
+| **Redis**      | 6379                      | Senha: `origami@2025!` | -                     |
+| **Vault**      | 8200                      | Token: `dev-root`      | http://localhost:8200 |
+| **MailHog**    | 1025 (SMTP)<br>8025 (Web) | -                      | http://localhost:8025 |
 
 ## 🚀 Inicialização Rápida
 
@@ -69,7 +69,7 @@ pnpm db:restore infra/backup/postgres/origami_20260109_120000.dump
 Todos os serviços possuem healthchecks configurados:
 
 - **PostgreSQL**: Verifica conectividade a cada 5s
-- **Redis**: Testa comandos a cada 5s  
+- **Redis**: Testa comandos a cada 5s
 - **Vault**: Verifica status a cada 5s
 - **MailHog**: Testa interface web a cada 10s
 
@@ -90,6 +90,7 @@ vault kv get secret/api/smtp
 ## 🔧 Configuração da API
 
 1. Copie o arquivo `.env.example` para `.env`:
+
    ```bash
    cp apps/api/.env.example apps/api/.env
    ```
@@ -137,6 +138,7 @@ docker exec -it origami-redis redis-cli
 ## 🔍 Troubleshooting
 
 ### Porta já em uso
+
 ```bash
 # Verificar processo usando a porta
 netstat -ano | findstr :5432
@@ -145,6 +147,7 @@ netstat -ano | findstr :5432
 ```
 
 ### Vault não inicializa
+
 ```bash
 # Recriar container
 pnpm infra:down
@@ -155,6 +158,7 @@ pnpm infra:init
 ```
 
 ### PostgreSQL não conecta
+
 ```bash
 # Verificar se está rodando e saudável
 pnpm infra:status
@@ -164,6 +168,7 @@ cd infra && docker-compose logs postgres
 ```
 
 ### Healthcheck timeout
+
 ```bash
 # Ver logs para identificar o problema
 pnpm infra:logs
@@ -174,7 +179,7 @@ pnpm infra:logs
 ## 🎯 Workflow Recomendado
 
 1. **Primeira vez**: `pnpm infra:init` (setup completo)
-2. **Desenvolvimento**: 
+2. **Desenvolvimento**:
    - `pnpm infra:up` (se ainda não estiver rodando)
    - `pnpm dev` (valida infra + inicia apps)
 3. **Fim do dia**: `pnpm infra:down` (opcional, economiza recursos)
@@ -238,15 +243,16 @@ $(terraform output -raw kubeconfig_command)
 
 ### Ambientes
 
-| Ambiente | VPC CIDR | Nodes | PostgreSQL | Redis | Spot |
-|----------|----------|-------|------------|-------|------|
-| **dev** | 10.0.0.0/16 | 1-3 × t3.medium | db.t3.micro (20GB) | cache.t3.micro × 1 | ✅ |
-| **staging** | 10.1.0.0/16 | 2-5 × t3.large | db.t3.small (50GB) | cache.t3.small × 1 | ❌ |
-| **prod** | 10.2.0.0/16 | 3-10 × t3.xlarge | db.r6g.large (100GB, Multi-AZ) | cache.r6g.large × 2 | ❌ |
+| Ambiente    | VPC CIDR    | Nodes            | PostgreSQL                     | Redis               | Spot |
+| ----------- | ----------- | ---------------- | ------------------------------ | ------------------- | ---- |
+| **dev**     | 10.0.0.0/16 | 1-3 × t3.medium  | db.t3.micro (20GB)             | cache.t3.micro × 1  | ✅   |
+| **staging** | 10.1.0.0/16 | 2-5 × t3.large   | db.t3.small (50GB)             | cache.t3.small × 1  | ❌   |
+| **prod**    | 10.2.0.0/16 | 3-10 × t3.xlarge | db.r6g.large (100GB, Multi-AZ) | cache.r6g.large × 2 | ❌   |
 
 ### Multi-cloud
 
 O Terraform é estruturado para facilitar troca de provider:
+
 - **Interfaces estáveis**: variáveis e outputs padronizados nos módulos
 - **Implementação isolada**: cada módulo contém a implementação AWS
 - **Comentários de migração**: indicam equivalentes Azure/GCP em cada módulo

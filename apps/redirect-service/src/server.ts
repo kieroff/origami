@@ -29,10 +29,7 @@ async function main() {
 
   // ─── Routes ───────────────────────────────────────────────
   fastify.get('/health', createHealthHandler(redis, prisma));
-  fastify.get<{ Params: { slug: string } }>(
-    '/:slug',
-    createRedirectHandler(redis, prisma),
-  );
+  fastify.get<{ Params: { slug: string } }>('/:slug', createRedirectHandler(redis, prisma));
 
   // ─── Graceful shutdown ────────────────────────────────────
   const shutdown = async () => {

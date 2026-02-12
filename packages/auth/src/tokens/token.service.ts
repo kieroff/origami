@@ -2,26 +2,19 @@
 // @origami/auth — Token Service (RS256 JWT + revogação)
 // ============================================================
 
-import { Injectable } from "@nestjs/common";
-import { createHash, generateKeyPairSync } from "node:crypto";
-import {
-  SignJWT,
-  jwtVerify,
-  importPKCS8,
-  importSPKI,
-  exportJWK,
-  type JWK,
-} from "jose";
-import { v4 as uuidv4 } from "uuid";
-import type Redis from "ioredis";
+import { Injectable } from '@nestjs/common';
+import { createHash, generateKeyPairSync } from 'node:crypto';
+import { SignJWT, jwtVerify, importPKCS8, importSPKI, exportJWK, type JWK } from 'jose';
+import { v4 as uuidv4 } from 'uuid';
+import type Redis from 'ioredis';
 import {
   REDIS_TOKEN_BLACKLIST_PREFIX,
   DEFAULT_ACCESS_TOKEN_TTL,
   DEFAULT_REFRESH_TOKEN_TTL,
   AUTH_ISSUER,
   JWT_ALGORITHM,
-} from "../constants.js";
-import type { JwtPayload, TokenResponse } from "../types.js";
+} from '../constants.js';
+import type { JwtPayload, TokenResponse } from '../types.js';
 
 export interface TokenServiceOptions {
   /** PEM da chave privada RS256 */
@@ -53,7 +46,7 @@ export class TokenService {
   ) {
     this.privateKeyPem = options.privateKeyPem;
     this.publicKeyPem = options.publicKeyPem;
-    this.keyId = options.keyId ?? "origami-key-1";
+    this.keyId = options.keyId ?? 'origami-key-1';
     this.accessTtl = options.accessTokenTtl ?? DEFAULT_ACCESS_TOKEN_TTL;
     this.refreshTtl = options.refreshTokenTtl ?? DEFAULT_REFRESH_TOKEN_TTL;
     this.issuer = options.issuer ?? AUTH_ISSUER;
@@ -86,7 +79,7 @@ export class TokenService {
       .setProtectedHeader({
         alg: JWT_ALGORITHM,
         kid: this.keyId,
-        typ: "at+jwt",
+        typ: 'at+jwt',
       })
       .setSubject(params.userId)
       .setIssuer(this.issuer)
@@ -105,7 +98,7 @@ export class TokenService {
       .setProtectedHeader({
         alg: JWT_ALGORITHM,
         kid: this.keyId,
-        typ: "rt+jwt",
+        typ: 'rt+jwt',
       })
       .setSubject(params.userId)
       .setIssuer(this.issuer)
@@ -118,10 +111,10 @@ export class TokenService {
     return {
       access_token: accessToken,
       refresh_token: refreshToken,
-      token_type: "Bearer",
+      token_type: 'Bearer',
       expires_in: this.accessTtl,
       refresh_expires_in: this.refreshTtl,
-      scope: (params.scopes ?? []).join(" "),
+      scope: (params.scopes ?? []).join(' '),
       session_id: params.sessionId,
     };
   }
@@ -146,7 +139,7 @@ export class TokenService {
     if (jti) {
       const isRevoked = await this.isRevoked(jti);
       if (isRevoked) {
-        throw new Error("Token has been revoked");
+        throw new Error('Token has been revoked');
       }
     }
 
@@ -154,10 +147,7 @@ export class TokenService {
       sub: payload.sub as string,
       email: (payload as Record<string, unknown>).email as string,
       role: (payload as Record<string, unknown>).role as string,
-      aud:
-        (typeof payload.aud === "string"
-          ? payload.aud
-          : (payload.aud as string[])?.[0]) ?? "",
+      aud: (typeof payload.aud === 'string' ? payload.aud : (payload.aud as string[])?.[0]) ?? '',
       iss: payload.iss as string,
       jti: payload.jti as string,
       sid: (payload as Record<string, unknown>).sid as string,
@@ -171,7 +161,7 @@ export class TokenService {
   /** Revoga um token pelo jti */
   async revoke(jti: string, expiresInSeconds: number): Promise<void> {
     const key = `${REDIS_TOKEN_BLACKLIST_PREFIX}${jti}`;
-    await this.redis.setex(key, expiresInSeconds, "1");
+    await this.redis.setex(key, expiresInSeconds, '1');
   }
 
   /** Verifica se um token foi revogado */
@@ -183,7 +173,7 @@ export class TokenService {
 
   /** Hash de refresh token para armazenar na sessão */
   hashToken(token: string): string {
-    return createHash("sha256").update(token).digest("hex");
+    return createHash('sha256').update(token).digest('hex');
   }
 
   /** Exporta a chave pública em formato JWKS */
@@ -197,7 +187,7 @@ export class TokenService {
           ...jwk,
           kid: this.keyId,
           alg: JWT_ALGORITHM,
-          use: "sig",
+          use: 'sig',
         },
       ],
     };
@@ -205,10 +195,10 @@ export class TokenService {
 
   /** Gera um par de chaves RS256 (para setup inicial) */
   static generateKeyPair(): { privateKey: string; publicKey: string } {
-    const { privateKey, publicKey } = generateKeyPairSync("rsa", {
+    const { privateKey, publicKey } = generateKeyPairSync('rsa', {
       modulusLength: 2048,
-      publicKeyEncoding: { type: "spki", format: "pem" },
-      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
     });
     return { privateKey, publicKey };
   }

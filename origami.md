@@ -30,16 +30,16 @@ O projeto **não implementa nenhuma funcionalidade de encurtador de URLs**. Todo
 
 ### 1.2 Responsabilidades por Camada
 
-| Camada | Localização | Responsabilidade Atual |
-|--------|-------------|----------------------|
-| API Gateway | `apps/api` | Auth (login/refresh/logout), CRUD de usuários, health check |
-| Frontend | `apps/web` | Boilerplate Next.js sem funcionalidade |
-| Auth Library | `packages/auth` | JWT RS256, sessões Redis, guards RBAC, decorators |
-| Event Bus | `packages/event-bus` | Wrapper NATS mínimo (connect/publish/subscribe) |
-| tRPC Contracts | `packages/trpc-contracts` | Schemas Zod para contratos (user, auth) |
-| UI Components | `packages/ui` | 3 componentes boilerplate (`Button`, `Card`, `Code`) |
-| Observability | `packages/observability` | Setup OpenTelemetry com auto-instrumentation |
-| Infra | `infra/` | Docker Compose, Envoy, Terraform, monitoring |
+| Camada         | Localização               | Responsabilidade Atual                                      |
+| -------------- | ------------------------- | ----------------------------------------------------------- |
+| API Gateway    | `apps/api`                | Auth (login/refresh/logout), CRUD de usuários, health check |
+| Frontend       | `apps/web`                | Boilerplate Next.js sem funcionalidade                      |
+| Auth Library   | `packages/auth`           | JWT RS256, sessões Redis, guards RBAC, decorators           |
+| Event Bus      | `packages/event-bus`      | Wrapper NATS mínimo (connect/publish/subscribe)             |
+| tRPC Contracts | `packages/trpc-contracts` | Schemas Zod para contratos (user, auth)                     |
+| UI Components  | `packages/ui`             | 3 componentes boilerplate (`Button`, `Card`, `Code`)        |
+| Observability  | `packages/observability`  | Setup OpenTelemetry com auto-instrumentation                |
+| Infra          | `infra/`                  | Docker Compose, Envoy, Terraform, monitoring                |
 
 ### 1.3 Pontos Positivos
 
@@ -59,59 +59,59 @@ O projeto **não implementa nenhuma funcionalidade de encurtador de URLs**. Todo
 
 #### 1.4.1 Erros Críticos (Impedem Execução)
 
-| # | Problema | Impacto |
-|---|---------|---------|
-| C1 | **Schema Prisma vazio** — `schema.prisma` não tem nenhum model definido. Todo o código assume `prisma.user`, que não existe. | Build e runtime falham |
-| C2 | **Imports `@harpia/*` quebrados** — O código importa `@harpia/auth` e `@harpia/trpc-contracts`, mas os pacotes se chamam `@origami/auth` e `@origami/trpc-contracts`. | Compilação falha |
-| C3 | **Senha Redis inconsistente** — `redis.conf` define `requirepass evania@2025!`, docker-compose passa `REDIS_PASSWORD: origami@2025!`. | Redis rejeita conexões |
-| C4 | **`health-check.sh` procura containers errados** — Script referencia `evania-postgres`, `evania-redis`, etc., mas containers são `origami-*`. | Script sempre falha; `pnpm dev` falha porque depende dele |
-| C5 | **Seed incompatível** — `seed.ts` usa campo `name` que não existe no model. Senha literal `'hashed_password_here'`. | Seed falha |
-| C6 | **`auth-server` sem Dockerfile** — docker-compose referencia `services/auth-server/Dockerfile` mas o diretório `services/` não existe. | Container não builda |
-| C7 | **`Role.DEFAULT` inexistente** — `users.schema.ts` usa `Role.DEFAULT` mas o enum define apenas `ADMIN, MANAGER, USER, VIEWER`. | Compilação falha |
+| #   | Problema                                                                                                                                                              | Impacto                                                   |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| C1  | **Schema Prisma vazio** — `schema.prisma` não tem nenhum model definido. Todo o código assume `prisma.user`, que não existe.                                          | Build e runtime falham                                    |
+| C2  | **Imports `@harpia/*` quebrados** — O código importa `@harpia/auth` e `@harpia/trpc-contracts`, mas os pacotes se chamam `@origami/auth` e `@origami/trpc-contracts`. | Compilação falha                                          |
+| C3  | **Senha Redis inconsistente** — `redis.conf` define `requirepass evania@2025!`, docker-compose passa `REDIS_PASSWORD: origami@2025!`.                                 | Redis rejeita conexões                                    |
+| C4  | **`health-check.sh` procura containers errados** — Script referencia `evania-postgres`, `evania-redis`, etc., mas containers são `origami-*`.                         | Script sempre falha; `pnpm dev` falha porque depende dele |
+| C5  | **Seed incompatível** — `seed.ts` usa campo `name` que não existe no model. Senha literal `'hashed_password_here'`.                                                   | Seed falha                                                |
+| C6  | **`auth-server` sem Dockerfile** — docker-compose referencia `services/auth-server/Dockerfile` mas o diretório `services/` não existe.                                | Container não builda                                      |
+| C7  | **`Role.DEFAULT` inexistente** — `users.schema.ts` usa `Role.DEFAULT` mas o enum define apenas `ADMIN, MANAGER, USER, VIEWER`.                                        | Compilação falha                                          |
 
 #### 1.4.2 Código Morto
 
-| # | Artefato | Descrição |
-|---|---------|-----------|
-| D1 | `config/exceptions.ts` | `AllExceptionsFilter` nunca registrado |
-| D2 | `config/interceptor.request.ts` | `RequestMethodPathInterceptor` nunca registrado |
-| D3 | `config/interceptor.response.ts` | `ResponseFormatInterceptor` nunca registrado |
-| D4 | `config/zod.validation.pipe.ts` | `ZodValidationPipe` nunca registrado; `ZodSchemasMap` é `{}` |
-| D5 | `trpc.ts` + `user.router.ts` | tRPC inicializado mas nunca montado no Express/NestJS |
-| D6 | `core/users/entities/user.entity.ts` | Entidade manual nunca importada; código usa tipo do Prisma Client |
-| D7 | `guards/`, `interceptors/`, `shared/`, `trpc/` | Diretórios vazios com `.gitkeep` |
-| D8 | `QueueModule` | Importado globalmente mas sem nenhum job ou worker definido |
-| D9 | `@origami/observability-tracing` | Pacote existe mas nenhum app o importa |
-| D10 | `@origami/event-bus` | Pacote existe mas nenhum app o usa; NATS não está no docker-compose |
+| #   | Artefato                                       | Descrição                                                           |
+| --- | ---------------------------------------------- | ------------------------------------------------------------------- |
+| D1  | `config/exceptions.ts`                         | `AllExceptionsFilter` nunca registrado                              |
+| D2  | `config/interceptor.request.ts`                | `RequestMethodPathInterceptor` nunca registrado                     |
+| D3  | `config/interceptor.response.ts`               | `ResponseFormatInterceptor` nunca registrado                        |
+| D4  | `config/zod.validation.pipe.ts`                | `ZodValidationPipe` nunca registrado; `ZodSchemasMap` é `{}`        |
+| D5  | `trpc.ts` + `user.router.ts`                   | tRPC inicializado mas nunca montado no Express/NestJS               |
+| D6  | `core/users/entities/user.entity.ts`           | Entidade manual nunca importada; código usa tipo do Prisma Client   |
+| D7  | `guards/`, `interceptors/`, `shared/`, `trpc/` | Diretórios vazios com `.gitkeep`                                    |
+| D8  | `QueueModule`                                  | Importado globalmente mas sem nenhum job ou worker definido         |
+| D9  | `@origami/observability-tracing`               | Pacote existe mas nenhum app o importa                              |
+| D10 | `@origami/event-bus`                           | Pacote existe mas nenhum app o usa; NATS não está no docker-compose |
 
 #### 1.4.3 Inconsistências e Acoplamentos
 
-| # | Problema | Detalhe |
-|---|---------|--------|
-| I1 | **4 namespaces coexistindo** | `@origami` (package.json), `@repo` (UI, eslint, tsconfig), `@harpia` (código interno, constantes, headers), `evania` (scripts, redis.conf) |
-| I2 | **Branding misto** | `main.ts` diz "Harpia API", containers misturam `origami-*` e `harpia-*` |
-| I3 | **Swagger sem setup** | DTOs usam `@ApiProperty` mas Swagger não é configurado no `main.ts` |
-| I4 | **`console.log` em services** | `PrismaService` e `RedisService` usam `console.log` em vez do Logger Pino |
-| I5 | **Validação duplicada** | `UsersController.create()` verifica duplicatas E `UsersService.create()` também |
-| I6 | **`UsersController.delete` semântica invertida** | Parâmetro `softDelete` com lógica booleana invertida |
-| I7 | **`created_by` hardcoded** | `UsersService` usa `'system'` ao invés do usuário autenticado |
-| I8 | **JWT dupla validação** | Envoy valida JWT na borda E os guards do NestJS revalidam |
-| I9 | **Rede monitoring isolada** | `origami-monitoring` não conecta à `origami_net` — métricas não chegam |
-| I10 | **TokenResponse duplicado** | Definido em `@origami/auth` e `@origami/trpc-contracts` com tipos divergentes |
-| I11 | **`@nestjs/jwt` desnecessário** | `@origami/auth` tem como dependência mas usa `jose` diretamente |
-| I12 | **`pnpm-workspace.yaml` lista `services/*`** | Diretório não existe no repositório |
+| #   | Problema                                         | Detalhe                                                                                                                                    |
+| --- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| I1  | **4 namespaces coexistindo**                     | `@origami` (package.json), `@repo` (UI, eslint, tsconfig), `@harpia` (código interno, constantes, headers), `evania` (scripts, redis.conf) |
+| I2  | **Branding misto**                               | `main.ts` diz "Harpia API", containers misturam `origami-*` e `harpia-*`                                                                   |
+| I3  | **Swagger sem setup**                            | DTOs usam `@ApiProperty` mas Swagger não é configurado no `main.ts`                                                                        |
+| I4  | **`console.log` em services**                    | `PrismaService` e `RedisService` usam `console.log` em vez do Logger Pino                                                                  |
+| I5  | **Validação duplicada**                          | `UsersController.create()` verifica duplicatas E `UsersService.create()` também                                                            |
+| I6  | **`UsersController.delete` semântica invertida** | Parâmetro `softDelete` com lógica booleana invertida                                                                                       |
+| I7  | **`created_by` hardcoded**                       | `UsersService` usa `'system'` ao invés do usuário autenticado                                                                              |
+| I8  | **JWT dupla validação**                          | Envoy valida JWT na borda E os guards do NestJS revalidam                                                                                  |
+| I9  | **Rede monitoring isolada**                      | `origami-monitoring` não conecta à `origami_net` — métricas não chegam                                                                     |
+| I10 | **TokenResponse duplicado**                      | Definido em `@origami/auth` e `@origami/trpc-contracts` com tipos divergentes                                                              |
+| I11 | **`@nestjs/jwt` desnecessário**                  | `@origami/auth` tem como dependência mas usa `jose` diretamente                                                                            |
+| I12 | **`pnpm-workspace.yaml` lista `services/*`**     | Diretório não existe no repositório                                                                                                        |
 
 ### 1.5 Decisões que Exigem Validação Futura
 
-| Decisão | Risco | Recomendação |
-|---------|-------|--------------|
-| **NestJS para Management API** | Overhead de abstração para API simples de CRUD de links | Validar se a complexidade do NestJS se justifica; Fastify puro seria mais leve |
-| **tRPC entre web e API** | Acoplamento forte; exige manter contratos Zod sincronizados | Decidir se usar REST puro ou tRPC — não manter ambos |
-| **NATS como event bus** | Complexidade operacional para fase 1 que não tem comunicação assíncrona | Adiar para quando houver pelo menos 2 serviços independentes |
-| **Envoy como API gateway** | Over-engineering para projeto que roda em single-node | Considerar Caddy ou Traefik como alternativas mais simples |
-| **Terraform com EKS** | Custo e complexidade para MVP | VPS com Docker Compose é suficiente até validar product-market fit |
-| **Vault para secrets** | Complexidade operacional | `.env` local + secrets manager do cloud provider em produção |
-| **tRPC + REST coexistindo** | Duplicação de contratos e validação | Eleger um paradigma e remover o outro |
+| Decisão                        | Risco                                                                   | Recomendação                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **NestJS para Management API** | Overhead de abstração para API simples de CRUD de links                 | Validar se a complexidade do NestJS se justifica; Fastify puro seria mais leve |
+| **tRPC entre web e API**       | Acoplamento forte; exige manter contratos Zod sincronizados             | Decidir se usar REST puro ou tRPC — não manter ambos                           |
+| **NATS como event bus**        | Complexidade operacional para fase 1 que não tem comunicação assíncrona | Adiar para quando houver pelo menos 2 serviços independentes                   |
+| **Envoy como API gateway**     | Over-engineering para projeto que roda em single-node                   | Considerar Caddy ou Traefik como alternativas mais simples                     |
+| **Terraform com EKS**          | Custo e complexidade para MVP                                           | VPS com Docker Compose é suficiente até validar product-market fit             |
+| **Vault para secrets**         | Complexidade operacional                                                | `.env` local + secrets manager do cloud provider em produção                   |
+| **tRPC + REST coexistindo**    | Duplicação de contratos e validação                                     | Eleger um paradigma e remover o outro                                          |
 
 ---
 
@@ -238,12 +238,12 @@ Compartilham apenas `packages/shared-types` para a definição do `ShortLink`.
 
 #### 2.3.3 Estratégia de Versionamento
 
-| Artefato | Estratégia |
-|---------|-----------|
-| Pacotes internos (`packages/*`) | `workspace:*` — vinculados ao commit do monorepo, sem publicação |
-| Apps (`apps/*`) | Versionados pelo tag Git (ex: `management-api/v1.2.3`) |
-| Docker images | Tag = Git SHA curto ou semver (ex: `origami/management-api:abc123`) |
-| API | Prefixo de rota `/api/v1` — versionamento de URL |
+| Artefato                        | Estratégia                                                          |
+| ------------------------------- | ------------------------------------------------------------------- |
+| Pacotes internos (`packages/*`) | `workspace:*` — vinculados ao commit do monorepo, sem publicação    |
+| Apps (`apps/*`)                 | Versionados pelo tag Git (ex: `management-api/v1.2.3`)              |
+| Docker images                   | Tag = Git SHA curto ou semver (ex: `origami/management-api:abc123`) |
+| API                             | Prefixo de rota `/api/v1` — versionamento de URL                    |
 
 #### 2.3.4 Isolamento de Build e Deploy
 
@@ -261,39 +261,39 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 
 #### 2.4.1 Essenciais
 
-| Pacote | Justificativa |
-|--------|-------------|
-| `fastify` | Redirect service — HTTP server de alta performance |
-| `ioredis` | Cache Redis — ambos os serviços |
-| `@prisma/client` + `prisma` | ORM para PostgreSQL — management-api |
-| `@nestjs/core` + `@nestjs/platform-fastify` | Framework para management-api |
-| `zod` | Validação de input em ambos os serviços |
-| `pino` + `pino-http` | Logging estruturado |
-| `helmet` | Headers de segurança |
-| `dotenv` | Configuração de ambiente |
+| Pacote                                      | Justificativa                                      |
+| ------------------------------------------- | -------------------------------------------------- |
+| `fastify`                                   | Redirect service — HTTP server de alta performance |
+| `ioredis`                                   | Cache Redis — ambos os serviços                    |
+| `@prisma/client` + `prisma`                 | ORM para PostgreSQL — management-api               |
+| `@nestjs/core` + `@nestjs/platform-fastify` | Framework para management-api                      |
+| `zod`                                       | Validação de input em ambos os serviços            |
+| `pino` + `pino-http`                        | Logging estruturado                                |
+| `helmet`                                    | Headers de segurança                               |
+| `dotenv`                                    | Configuração de ambiente                           |
 
 #### 2.4.2 Opcionais (avaliar por fase)
 
-| Pacote | Quando | Justificativa |
-|--------|--------|-------------|
-| `bullmq` | Fase 2 | Fila para processamento assíncrono (expiração batch, estatísticas) |
-| `@nestjs/throttler` | Fase 1 | Rate limiting na management-api (até ter rate limit no edge) |
-| `jose` | Fase 2 | JWT parsing sem auth completa (links privados) |
-| `@opentelemetry/*` | Fase 2 | Traces e métricas quando houver 2+ serviços |
-| `next` | Fase 2 | Dashboard web — após API estável |
+| Pacote              | Quando | Justificativa                                                      |
+| ------------------- | ------ | ------------------------------------------------------------------ |
+| `bullmq`            | Fase 2 | Fila para processamento assíncrono (expiração batch, estatísticas) |
+| `@nestjs/throttler` | Fase 1 | Rate limiting na management-api (até ter rate limit no edge)       |
+| `jose`              | Fase 2 | JWT parsing sem auth completa (links privados)                     |
+| `@opentelemetry/*`  | Fase 2 | Traces e métricas quando houver 2+ serviços                        |
+| `next`              | Fase 2 | Dashboard web — após API estável                                   |
 
 #### 2.4.3 Remover / Evitar
 
-| Pacote | Motivo |
-|--------|--------|
-| `@nestjs/platform-express` | Trocar por `@nestjs/platform-fastify` para alinhamento com redirect-service |
-| `@trpc/server` | Decidir: ou tRPC ou REST. Não manter ambos. Para encurtador de URLs, REST é suficiente |
-| `nats` / `@origami/event-bus` | Não há necessidade de event bus na fase 1. Um serviço não precisa de mensageria |
-| `bcrypt` | Substituir por `argon2` (mais seguro, resistente a GPU attacks) ou delegar para auth externo |
-| `cookie-parser` | Desnecessário se a API é stateless com JWT |
-| `hashicorp/vault` | Substituir por `.env` local + secrets manager do cloud em produção |
-| `@nestjs/jwt` | Redundante com `jose` já sendo usado no `@origami/auth` |
-| `reflect-metadata` | Já incluído pelo NestJS core; não precisa ser dependência explícita |
+| Pacote                        | Motivo                                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `@nestjs/platform-express`    | Trocar por `@nestjs/platform-fastify` para alinhamento com redirect-service                  |
+| `@trpc/server`                | Decidir: ou tRPC ou REST. Não manter ambos. Para encurtador de URLs, REST é suficiente       |
+| `nats` / `@origami/event-bus` | Não há necessidade de event bus na fase 1. Um serviço não precisa de mensageria              |
+| `bcrypt`                      | Substituir por `argon2` (mais seguro, resistente a GPU attacks) ou delegar para auth externo |
+| `cookie-parser`               | Desnecessário se a API é stateless com JWT                                                   |
+| `hashicorp/vault`             | Substituir por `.env` local + secrets manager do cloud em produção                           |
+| `@nestjs/jwt`                 | Redundante com `jose` já sendo usado no `@origami/auth`                                      |
+| `reflect-metadata`            | Já incluído pelo NestJS core; não precisa ser dependência explícita                          |
 
 ---
 
@@ -406,6 +406,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Eliminar ambiguidade de identidade do projeto.
 
 **Ações**:
+
 1. Substituir todas as referências a `@harpia` por `@origami` no código-fonte, constantes, metadata keys, headers e comentários
 2. Substituir todas as referências a `evania` por `origami` em scripts, configs e documentação
 3. Renomear pacotes `@repo/*` para `@origami/*` (`ui`, `eslint-config`, `typescript-config`)
@@ -420,6 +421,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Projeto compila e executa localmente.
 
 **Ações**:
+
 1. Corrigir `redis.conf`: `requirepass origami@2025!`
 2. Corrigir `health-check.sh`: referenciar `origami-*` containers
 3. Remover `auth-server` do `docker-compose.yml` (Dockerfile inexistente)
@@ -434,6 +436,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Codebase enxuta sem artefatos não utilizados.
 
 **Ações**:
+
 1. Remover `src/trpc.ts` e `src/user.router.ts`
 2. Remover `src/trpc/` (diretório vazio)
 3. Remover `src/config/exceptions.ts` (não registrado)
@@ -458,7 +461,9 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Schema Prisma funcional com model `ShortLink`.
 
 **Ações**:
+
 1. Definir model `ShortLink` no `schema.prisma`:
+
    ```prisma
    model ShortLink {
      id        String    @id @default(uuid())
@@ -469,12 +474,13 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
      hits      Int       @default(0)
      createdAt DateTime  @default(now()) @map("created_at")
      updatedAt DateTime  @updatedAt @map("updated_at")
-     
+
      @@map("short_links")
      @@index([slug])
      @@index([isActive, expiresAt])
    }
    ```
+
 2. Executar `prisma migrate dev --name init-short-links`
 3. Criar seed com links de exemplo
 4. Decidir se mantém model `User` (necessário para auth, mas pode ser fase 2)
@@ -486,6 +492,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: CRUD completo de links encurtados.
 
 **Ações**:
+
 1. Criar `src/links/links.module.ts`
 2. Criar `src/links/links.controller.ts` com endpoints:
    - `POST /api/v1/links` — criar link encurtado
@@ -509,6 +516,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Serviço dedicado de redirect com latência mínima.
 
 **Ações**:
+
 1. Criar `apps/redirect-service/` com bootstrap Fastify
 2. Implementar handler `GET /:slug`:
    ```
@@ -529,6 +537,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Redis como hot cache para redirects.
 
 **Ações**:
+
 1. Na criação de link: setar `redis.set(slug, targetUrl, 'EX', ttl)`
 2. TTL calculado a partir de `expiresAt` (ou TTL padrão de 24h se sem expiração)
 3. Na atualização/desativação: `redis.del(slug)`
@@ -542,6 +551,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Todos os serviços rodando localmente com um comando.
 
 **Ações**:
+
 1. Simplificar `docker-compose.yml`: apenas PostgreSQL e Redis
 2. Remover Vault, MailHog, auth-server do compose principal
 3. Criar `.env.example` com todas as variáveis
@@ -559,6 +569,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Proteger endpoints de gestão.
 
 **Ações**:
+
 1. Simplificar auth: JWT com secret simétrico (HS256) para MVP
 2. Endpoints de login e registro básicos
 3. Guard `@Public()` para rotas abertas
@@ -571,6 +582,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Proteger contra abuso.
 
 **Ações**:
+
 1. Rate limit no redirect-service: por IP via Redis (sliding window)
 2. Rate limit na management-api: via `@nestjs/throttler`
 3. Headers `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`
@@ -582,6 +594,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Métricas de uso por link.
 
 **Ações**:
+
 1. Sync de hit counters do Redis para PostgreSQL (BullMQ job periódico)
 2. Endpoint `GET /api/v1/links/:id/stats` com contagem de hits, último acesso
 3. (Futuro) DuckDB para analytics OLAP
@@ -593,6 +606,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Dashboard Next.js funcional.
 
 **Ações**:
+
 1. Página de login
 2. Dashboard com lista de links
 3. Formulário de criação/edição
@@ -605,6 +619,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Visibilidade operacional.
 
 **Ações**:
+
 1. Integrar `@origami/observability-tracing` em ambos os serviços
 2. Corrigir rede do monitoring stack
 3. Dashboard Grafana: redirect latency, cache hit ratio, error rate
@@ -621,6 +636,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Pipeline automatizado.
 
 **Ações**:
+
 1. GitHub Actions: PR → lint + type-check + test + build
 2. Merge na `main` → build Docker images + push para registry
 3. Deploy staging automático
@@ -634,6 +650,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Aplicação acessível publicamente.
 
 **Ações**:
+
 1. Escolher provider (Railway, Fly.io ou VPS com Docker)
 2. Managed PostgreSQL e Redis
 3. DNS: domínio curto para redirects (ex: `ori.ga`)
@@ -647,6 +664,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Produção segura e resiliente.
 
 **Ações**:
+
 1. Secrets via provider secrets manager (não `.env`)
 2. Logs centralizados (Loki ou CloudWatch)
 3. Backup automatizado do PostgreSQL
@@ -660,6 +678,7 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 **Objetivo**: Deploy reprodutível.
 
 **Ações**:
+
 1. Consolidar Terraform: remover módulos desnecessários (EKS)
 2. Módulos: VPC, managed DB, managed Redis, compute (ECS ou EC2)
 3. Renomear todas as referências de `harpia` para `origami`
@@ -671,29 +690,29 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 
 ## Apêndice A — Mapeamento de Riscos
 
-| Risco | Probabilidade | Impacto | Mitigação |
-|-------|:------------:|:-------:|-----------|
-| Renomeação incompleta gera import errors | Alta | Alto | Grep automatizado + CI com build check |
-| Redis single-point-of-failure | Média | Alto | Fallback para PostgreSQL no redirect-service |
-| Slug collision em alta escala | Baixa | Médio | nanoid com 8+ chars = 2.8T combinações; retry em caso de colisão |
-| Open redirect via targetUrl maliciosa | Média | Alto | Validação de URL: whitelist de protocolos (http/https), blacklist de IPs internos |
-| Cache stale após atualização de link | Média | Médio | Invalidação explícita no management-api + TTL curto |
-| Over-engineering prematuro | Alta | Médio | Seguir plano de fases; não implementar NATS, EKS, Envoy até haver necessidade real |
+| Risco                                    | Probabilidade | Impacto | Mitigação                                                                          |
+| ---------------------------------------- | :-----------: | :-----: | ---------------------------------------------------------------------------------- |
+| Renomeação incompleta gera import errors |     Alta      |  Alto   | Grep automatizado + CI com build check                                             |
+| Redis single-point-of-failure            |     Média     |  Alto   | Fallback para PostgreSQL no redirect-service                                       |
+| Slug collision em alta escala            |     Baixa     |  Médio  | nanoid com 8+ chars = 2.8T combinações; retry em caso de colisão                   |
+| Open redirect via targetUrl maliciosa    |     Média     |  Alto   | Validação de URL: whitelist de protocolos (http/https), blacklist de IPs internos  |
+| Cache stale após atualização de link     |     Média     |  Médio  | Invalidação explícita no management-api + TTL curto                                |
+| Over-engineering prematuro               |     Alta      |  Médio  | Seguir plano de fases; não implementar NATS, EKS, Envoy até haver necessidade real |
 
 ## Apêndice B — Decisões Arquiteturais Consolidadas
 
-| # | Decisão | Justificativa |
-|---|---------|-------------|
-| D1 | **Redirect separado do NestJS** | Latência mínima; Fastify atende 5-10x mais req/s sem middleware NestJS |
-| D2 | **REST para management-api** | API simples de CRUD; tRPC é over-engineering para o escopo |
-| D3 | **Cache-first no redirect** | Redis GET é ~0.1ms; elimina 90%+ das queries ao PostgreSQL |
-| D4 | **Monorepo com Turborepo** | Compartilhamento de tipos; builds paralelos; complexidade gerenciável para equipe pequena |
-| D5 | **Adiar NATS/event-bus** | Sem comunicação assíncrona na fase 1; 2 serviços lêem do mesmo banco |
-| D6 | **Adiar Kubernetes/Terraform** | Docker Compose em VPS custa 10x menos e opera 10x mais simples para MVP |
-| D7 | **Zod para validação** | Já presente no stack; infere tipos TypeScript; sem dependência de class-validator |
-| D8 | **JWT HS256 para MVP** | RS256 é necessário apenas para multi-issuer ou verificação sem secret; HS256 é suficiente para app monolítica |
-| D9 | **Hits via Redis INCR** | Não faz write no PostgreSQL a cada request; sync periódico via job |
-| D10 | **Slug via nanoid** | 6-8 chars, URL-safe, alta entropia, sem dependência UUID |
+| #   | Decisão                         | Justificativa                                                                                                 |
+| --- | ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| D1  | **Redirect separado do NestJS** | Latência mínima; Fastify atende 5-10x mais req/s sem middleware NestJS                                        |
+| D2  | **REST para management-api**    | API simples de CRUD; tRPC é over-engineering para o escopo                                                    |
+| D3  | **Cache-first no redirect**     | Redis GET é ~0.1ms; elimina 90%+ das queries ao PostgreSQL                                                    |
+| D4  | **Monorepo com Turborepo**      | Compartilhamento de tipos; builds paralelos; complexidade gerenciável para equipe pequena                     |
+| D5  | **Adiar NATS/event-bus**        | Sem comunicação assíncrona na fase 1; 2 serviços lêem do mesmo banco                                          |
+| D6  | **Adiar Kubernetes/Terraform**  | Docker Compose em VPS custa 10x menos e opera 10x mais simples para MVP                                       |
+| D7  | **Zod para validação**          | Já presente no stack; infere tipos TypeScript; sem dependência de class-validator                             |
+| D8  | **JWT HS256 para MVP**          | RS256 é necessário apenas para multi-issuer ou verificação sem secret; HS256 é suficiente para app monolítica |
+| D9  | **Hits via Redis INCR**         | Não faz write no PostgreSQL a cada request; sync periódico via job                                            |
+| D10 | **Slug via nanoid**             | 6-8 chars, URL-safe, alta entropia, sem dependência UUID                                                      |
 
 ---
 
@@ -703,33 +722,33 @@ O `turbo.json` respeita `dependsOn: ["^build"]` para builds de pacotes compartil
 
 ### Status Geral
 
-| Fase | Status | Observações |
-|------|:------:|-------------|
-| Fase 0.1 — Unificar Naming | ✅ DONE | 39 arquivos atualizados (@harpia/@evania/@repo → @origami) |
-| Fase 0.2 — Corrigir Erros Críticos | ✅ DONE | redis.conf, health-check.sh, auth-server removido, Role.DEFAULT → Role.USER |
-| Fase 0.3 — Remover Código Morto | ✅ DONE | 15+ arquivos deletados (trpc, interceptors, filters, guards duplicados, shared/) |
-| Fase 1.1 — Modelagem de Dados | ✅ DONE | Models User + ShortLink no Prisma schema |
-| Fase 1.2 — Links Module | ✅ DONE | Controller, Service, Repository, DTOs com Zod |
-| Fase 1.3 — Redirect Service | ✅ DONE | Fastify app com cache-first redirect |
-| Fase 1.4 — Cache Strategy | ✅ DONE | Redis cache no LinksService e RedirectHandler |
-| Fase 1.5 — Docker Compose | ✅ DONE | Simplificado para PostgreSQL + Redis. Build OK. Server rodando. |
-| Fase 2 — Robustez | ⬜ PENDING | Auth simplificação, rate limiting, stats, frontend |
-| Fase 3 — Produção | ⬜ PENDING | CI/CD, deploy, hardening |
+| Fase                               |   Status   | Observações                                                                      |
+| ---------------------------------- | :--------: | -------------------------------------------------------------------------------- |
+| Fase 0.1 — Unificar Naming         |  ✅ DONE   | 39 arquivos atualizados (@harpia/@evania/@repo → @origami)                       |
+| Fase 0.2 — Corrigir Erros Críticos |  ✅ DONE   | redis.conf, health-check.sh, auth-server removido, Role.DEFAULT → Role.USER      |
+| Fase 0.3 — Remover Código Morto    |  ✅ DONE   | 15+ arquivos deletados (trpc, interceptors, filters, guards duplicados, shared/) |
+| Fase 1.1 — Modelagem de Dados      |  ✅ DONE   | Models User + ShortLink no Prisma schema                                         |
+| Fase 1.2 — Links Module            |  ✅ DONE   | Controller, Service, Repository, DTOs com Zod                                    |
+| Fase 1.3 — Redirect Service        |  ✅ DONE   | Fastify app com cache-first redirect                                             |
+| Fase 1.4 — Cache Strategy          |  ✅ DONE   | Redis cache no LinksService e RedirectHandler                                    |
+| Fase 1.5 — Docker Compose          |  ✅ DONE   | Simplificado para PostgreSQL + Redis. Build OK. Server rodando.                  |
+| Fase 2 — Robustez                  | ⬜ PENDING | Auth simplificação, rate limiting, stats, frontend                               |
+| Fase 3 — Produção                  | ⬜ PENDING | CI/CD, deploy, hardening                                                         |
 
 ### Correções Adicionais (durante execução)
 
-| Problema | Solução |
-|----------|---------|
-| `users.schema.ts` com syntax error (`}); = z.object({`) | Adicionado `export const UpdateUserSchema` |
-| DTOs usavam `@nestjs/swagger` (não instalado) | Removidos decoradores Swagger, classes plain |
-| `date-fns` usado mas não instalado | Substituído por `Date.toISOString()` nativo |
-| Enums com lixo de projeto anterior (Canon, Highlight, TextDirection) | Limpos — apenas `Role` mantido |
-| `@origami/auth` não buildado (importa de `dist/`) | Build via `tsc -p tsconfig.json` |
-| Circular import `auth.service.ts ↔ auth.module.ts` | Constantes extraídas para `auth.constants.ts` |
-| `JwtAuthGuard` com `import type` para DI deps | Corrigido para `import` regular (metadados runtime) |
-| `cookieParser` import CJS incompatível com ESM | Corrigido para `import cookieParser from 'cookie-parser'` |
-| Schema Prisma sem model `User` (necessário para auth) | Adicionado model User com campos para auth/CRUD |
-| BOM encoding no `schema.prisma` | Removido com `sed -i '1s/^\xef\xbb\xbf//'` |
+| Problema                                                             | Solução                                                   |
+| -------------------------------------------------------------------- | --------------------------------------------------------- |
+| `users.schema.ts` com syntax error (`}); = z.object({`)              | Adicionado `export const UpdateUserSchema`                |
+| DTOs usavam `@nestjs/swagger` (não instalado)                        | Removidos decoradores Swagger, classes plain              |
+| `date-fns` usado mas não instalado                                   | Substituído por `Date.toISOString()` nativo               |
+| Enums com lixo de projeto anterior (Canon, Highlight, TextDirection) | Limpos — apenas `Role` mantido                            |
+| `@origami/auth` não buildado (importa de `dist/`)                    | Build via `tsc -p tsconfig.json`                          |
+| Circular import `auth.service.ts ↔ auth.module.ts`                   | Constantes extraídas para `auth.constants.ts`             |
+| `JwtAuthGuard` com `import type` para DI deps                        | Corrigido para `import` regular (metadados runtime)       |
+| `cookieParser` import CJS incompatível com ESM                       | Corrigido para `import cookieParser from 'cookie-parser'` |
+| Schema Prisma sem model `User` (necessário para auth)                | Adicionado model User com campos para auth/CRUD           |
+| BOM encoding no `schema.prisma`                                      | Removido com `sed -i '1s/^\xef\xbb\xbf//'`                |
 
 ### Rotas Mapeadas (API rodando em porta 3001)
 

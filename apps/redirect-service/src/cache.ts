@@ -18,10 +18,7 @@ export function createRedisClient(): Redis {
   return client;
 }
 
-export async function getCachedLink(
-  redis: Redis,
-  slug: string,
-): Promise<CachedLink | null> {
+export async function getCachedLink(redis: Redis, slug: string): Promise<CachedLink | null> {
   const data = await redis.get(`link:${slug}`);
   if (!data) return null;
   return JSON.parse(data) as CachedLink;

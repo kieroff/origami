@@ -53,11 +53,16 @@ export function createRedirectHandler(redis: Redis, prisma: PrismaClient) {
 
       // 3. Cache for next requests
       const ttl = computeCacheTtl(link.expiresAt);
-      await cacheLink(redis, slug, {
-        targetUrl: link.targetUrl,
-        expiresAt: link.expiresAt?.toISOString() ?? null,
-        isActive: link.isActive,
-      }, ttl);
+      await cacheLink(
+        redis,
+        slug,
+        {
+          targetUrl: link.targetUrl,
+          expiresAt: link.expiresAt?.toISOString() ?? null,
+          isActive: link.isActive,
+        },
+        ttl,
+      );
 
       // 4. Increment hits
       prisma.shortLink

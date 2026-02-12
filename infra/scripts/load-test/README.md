@@ -21,15 +21,16 @@ k6 run --out cloud api-load-test.js
 
 ## Thresholds
 
-| Métrica | Limite |
-|---------|--------|
-| p95 latência | < 500ms |
-| Taxa de erro | < 10% |
-| Login duration | < 1s |
+| Métrica        | Limite  |
+| -------------- | ------- |
+| p95 latência   | < 500ms |
+| Taxa de erro   | < 10%   |
+| Login duration | < 1s    |
 
 ## Cenários
 
 O teste executa os seguintes estágios:
+
 1. **Ramp-up** (30s): 0 → 10 VUs
 2. **Sustain** (1min): 50 VUs constantes
 3. **Peak** (30s): 100 VUs

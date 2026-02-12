@@ -13,11 +13,7 @@ import {
 } from '@nestjs/common';
 import { LinksService } from './links.service';
 import { Public } from '@origami/auth';
-import {
-  CreateLinkSchema,
-  UpdateLinkSchema,
-  ListLinksQuerySchema,
-} from './dto/link.schema';
+import { CreateLinkSchema, UpdateLinkSchema, ListLinksQuerySchema } from './dto/link.schema';
 
 @Controller('links')
 export class LinksController {

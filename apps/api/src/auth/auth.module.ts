@@ -55,12 +55,6 @@ import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
       inject: [API_SESSION_SERVICE],
     },
   ],
-  exports: [
-    AuthService,
-    API_TOKEN_SERVICE,
-    API_SESSION_SERVICE,
-    TokenService,
-    SessionService,
-  ],
+  exports: [AuthService, API_TOKEN_SERVICE, API_SESSION_SERVICE, TokenService, SessionService],
 })
 export class AuthModule {}

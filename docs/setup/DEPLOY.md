@@ -55,12 +55,12 @@ pnpm db:restore infra/backup/postgres/origami_YYYYMMDD_HHMMSS.dump
 
 Todos os serviços possuem healthchecks configurados:
 
-| Serviço | Intervalo | Timeout | Retries | Start Period |
-|---------|-----------|---------|---------|--------------|
-| PostgreSQL | 5s | 5s | 5 | 10s |
-| Redis | 5s | 3s | 5 | 5s |
-| Vault | 5s | 3s | 5 | 10s |
-| MailHog | 10s | 5s | 3 | 5s |
+| Serviço    | Intervalo | Timeout | Retries | Start Period |
+| ---------- | --------- | ------- | ------- | ------------ |
+| PostgreSQL | 5s        | 5s      | 5       | 10s          |
+| Redis      | 5s        | 3s      | 5       | 5s           |
+| Vault      | 5s        | 3s      | 5       | 10s          |
+| MailHog    | 10s       | 5s      | 3       | 5s           |
 
 ### Como Funciona
 
@@ -120,7 +120,7 @@ pnpm infra:down
 ✅ **Timeout Configurável**: Aguarda até 60s por serviços (configurável)  
 ✅ **Apps Protegidos**: Apps só iniciam quando infraestrutura está saudável  
 ✅ **Feedback Visual**: Status em tempo real de cada serviço  
-✅ **Logs Acessíveis**: Comandos para depuração rápida  
+✅ **Logs Acessíveis**: Comandos para depuração rápida
 
 ## 🔧 Estrutura de Scripts
 
@@ -148,7 +148,7 @@ Cada app valida a infraestrutura antes de iniciar:
 # apps/api/package.json
 "dev": "bash ../../infra/scripts/health-check.sh && nest start --watch"
 
-# apps/web/package.json  
+# apps/web/package.json
 "dev": "bash ../../infra/scripts/health-check.sh && next dev --port 3000"
 
 # apps/panel/package.json
@@ -209,6 +209,7 @@ pnpm infra:status
 ```
 
 Saída:
+
 ```
 NAME              STATUS          PORTS
 origami-postgres   Up (healthy)    0.0.0.0:5432->5432/tcp
@@ -224,6 +225,7 @@ pnpm infra:health
 ```
 
 Saída:
+
 ```
 🔍 Verificando saúde dos serviços...
 ✅ Todos os containers estão rodando
@@ -240,17 +242,20 @@ Saída:
 ## 🔐 Acesso aos Serviços
 
 ### PostgreSQL
+
 ```bash
 docker exec -it origami-postgres psql -U origami -d origamidb
 ```
 
 ### Redis
+
 ```bash
 docker exec -it origami-redis redis-cli
 # auth origami@2025!
 ```
 
 ### Vault
+
 ```bash
 export VAULT_ADDR=http://localhost:8200
 export VAULT_TOKEN=dev-root
@@ -258,6 +263,7 @@ vault kv list secret/api
 ```
 
 ### MailHog
+
 ```
 http://localhost:8025
 ```
@@ -280,12 +286,12 @@ http://localhost:8025
 
 ## 🚦 Indicadores de Status
 
-| Emoji | Significado |
-|-------|-------------|
-| ✅ | Serviço saudável |
-| ⏳ | Aguardando healthcheck |
-| ❌ | Serviço com problema |
-| 🔍 | Verificando status |
-| 📦 | Containers |
-| 🏥 | Healthchecks |
-| 🚀 | Pronto para uso |
+| Emoji | Significado            |
+| ----- | ---------------------- |
+| ✅    | Serviço saudável       |
+| ⏳    | Aguardando healthcheck |
+| ❌    | Serviço com problema   |
+| 🔍    | Verificando status     |
+| 📦    | Containers             |
+| 🏥    | Healthchecks           |
+| 🚀    | Pronto para uso        |

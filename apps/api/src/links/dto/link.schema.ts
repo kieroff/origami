@@ -12,10 +12,7 @@ export const CreateLinkSchema = z.object({
     .string()
     .min(3, 'Slug must be at least 3 characters')
     .max(32, 'Slug must be at most 32 characters')
-    .regex(
-      /^[a-zA-Z0-9_-]+$/,
-      'Slug can only contain letters, numbers, hyphens and underscores',
-    )
+    .regex(/^[a-zA-Z0-9_-]+$/, 'Slug can only contain letters, numbers, hyphens and underscores')
     .optional(),
   expiresAt: z
     .string()

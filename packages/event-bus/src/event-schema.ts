@@ -6,10 +6,12 @@ export const EventSchema = z.object({
   source: z.string(),
   timestamp: z.string().datetime(),
   data: z.record(z.unknown()),
-  metadata: z.object({
-    correlationId: z.string().uuid().optional(),
-    userId: z.string().uuid().optional(),
-  }).optional(),
+  metadata: z
+    .object({
+      correlationId: z.string().uuid().optional(),
+      userId: z.string().uuid().optional(),
+    })
+    .optional(),
 });
 
 export type HarpiaEvent = z.infer<typeof EventSchema>;

@@ -119,19 +119,14 @@ export class SessionService {
     if (!session) return;
 
     session.lastAccessAt = new Date().toISOString();
-    session.expiresAt = new Date(
-      Date.now() + this.sessionTtl * 1000,
-    ).toISOString();
+    session.expiresAt = new Date(Date.now() + this.sessionTtl * 1000).toISOString();
 
     const key = `${this.prefix}${sessionId}`;
     await this.redis.setex(key, this.sessionTtl, JSON.stringify(session));
   }
 
   /** Atualiza o hash do refresh token na sessão */
-  async updateRefreshToken(
-    sessionId: string,
-    newRefreshTokenHash: string,
-  ): Promise<void> {
+  async updateRefreshToken(sessionId: string, newRefreshTokenHash: string): Promise<void> {
     const session = await this.findById(sessionId);
     if (!session) return;
 
@@ -216,9 +211,7 @@ export class SessionService {
 
     // Ordenar por lastAccessAt (mais antigas primeiro)
     sessions.sort(
-      (a, b) =>
-        new Date(a.lastAccessAt).getTime() -
-        new Date(b.lastAccessAt).getTime(),
+      (a, b) => new Date(a.lastAccessAt).getTime() - new Date(b.lastAccessAt).getTime(),
     );
 
     // Remover sessões mais antigas

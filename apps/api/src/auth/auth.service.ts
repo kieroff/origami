@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  Inject,
-  UnauthorizedException,
-  Logger,
-} from '@nestjs/common';
+import { Injectable, Inject, UnauthorizedException, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../core/users/users.service';
@@ -24,10 +19,7 @@ export class AuthService {
     @Inject(API_SESSION_SERVICE)
     private readonly sessionService: SessionService,
   ) {
-    this.authServerUrl = this.config.get<string>(
-      'AUTH_SERVER_URL',
-      'http://localhost:4000',
-    );
+    this.authServerUrl = this.config.get<string>('AUTH_SERVER_URL', 'http://localhost:4000');
   }
 
   /**

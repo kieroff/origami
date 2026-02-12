@@ -8,12 +8,12 @@ import {
   ForbiddenException,
   Injectable,
   UnauthorizedException,
-} from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-import { IS_PUBLIC_KEY, ROLES_KEY, SCOPES_KEY } from "../constants.js";
-import { TokenService } from "../tokens/token.service.js";
-import { SessionService } from "../sessions/session.service.js";
-import type { AuthenticatedUser } from "../types.js";
+} from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { IS_PUBLIC_KEY, ROLES_KEY, SCOPES_KEY } from '../constants.js';
+import { TokenService } from '../tokens/token.service.js';
+import { SessionService } from '../sessions/session.service.js';
+import type { AuthenticatedUser } from '../types.js';
 
 /**
  * JWT Auth Guard — valida access token RS256 e sessão
@@ -43,7 +43,7 @@ export class JwtAuthGuard implements CanActivate {
     const token = this.extractToken(request);
 
     if (!token) {
-      throw new UnauthorizedException("Missing authorization token");
+      throw new UnauthorizedException('Missing authorization token');
     }
 
     try {
@@ -54,7 +54,7 @@ export class JwtAuthGuard implements CanActivate {
       if (payload.sid) {
         const session = await this.sessionService.findById(payload.sid);
         if (!session) {
-          throw new UnauthorizedException("Session expired");
+          throw new UnauthorizedException('Session expired');
         }
         // Touch assíncrono (não bloqueia)
         this.sessionService.touch(payload.sid).catch(() => {});
@@ -75,17 +75,16 @@ export class JwtAuthGuard implements CanActivate {
       return true;
     } catch (error) {
       if (error instanceof UnauthorizedException) throw error;
-      throw new UnauthorizedException("Invalid or expired token");
+      throw new UnauthorizedException('Invalid or expired token');
     }
   }
 
   private extractToken(request: Record<string, unknown>): string | undefined {
     // Header Authorization: Bearer <token>
-    const authHeader = (request.headers as Record<string, unknown>)
-      ?.authorization;
+    const authHeader = (request.headers as Record<string, unknown>)?.authorization;
     if (authHeader) {
-      const [type, token] = authHeader.split(" ");
-      if (type === "Bearer" && token) return token;
+      const [type, token] = authHeader.split(' ');
+      if (type === 'Bearer' && token) return token;
     }
 
     // Cookie fallback
@@ -108,23 +107,21 @@ export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
-    const requiredRoles = this.reflector.getAllAndOverride<string[]>(
-      ROLES_KEY,
-      [context.getHandler(), context.getClass()],
-    );
+    const requiredRoles = this.reflector.getAllAndOverride<string[]>(ROLES_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
     if (!requiredRoles || requiredRoles.length === 0) return true;
 
     const request = context.switchToHttp().getRequest();
     const user = request.user as AuthenticatedUser | undefined;
 
     if (!user || !user.role) {
-      throw new ForbiddenException("Access denied — no role assigned");
+      throw new ForbiddenException('Access denied — no role assigned');
     }
 
     if (!requiredRoles.includes(user.role)) {
-      throw new ForbiddenException(
-        `Requires one of roles: ${requiredRoles.join(", ")}`,
-      );
+      throw new ForbiddenException(`Requires one of roles: ${requiredRoles.join(', ')}`);
     }
 
     return true;
@@ -139,26 +136,22 @@ export class ScopesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
-    const requiredScopes = this.reflector.getAllAndOverride<string[]>(
-      SCOPES_KEY,
-      [context.getHandler(), context.getClass()],
-    );
+    const requiredScopes = this.reflector.getAllAndOverride<string[]>(SCOPES_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
     if (!requiredScopes || requiredScopes.length === 0) return true;
 
     const request = context.switchToHttp().getRequest();
     const user = request.user as AuthenticatedUser | undefined;
 
     if (!user || !user.scopes) {
-      throw new ForbiddenException("Insufficient scope");
+      throw new ForbiddenException('Insufficient scope');
     }
 
-    const hasAllScopes = requiredScopes.every((scope) =>
-      user.scopes.includes(scope),
-    );
+    const hasAllScopes = requiredScopes.every((scope) => user.scopes.includes(scope));
     if (!hasAllScopes) {
-      throw new ForbiddenException(
-        `Requires scopes: ${requiredScopes.join(", ")}`,
-      );
+      throw new ForbiddenException(`Requires scopes: ${requiredScopes.join(', ')}`);
     }
 
     return true;

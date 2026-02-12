@@ -5,12 +5,7 @@
     "build": {
       "dependsOn": ["@origami/ui#build"],
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": [
-        "NEXT_PUBLIC_API_URL",
-        "NEXT_PUBLIC_AUTH_URL",
-        "NEXT_PUBLIC_APP_NAME",
-        "NODE_ENV"
-      ]
+      "env": ["NEXT_PUBLIC_API_URL", "NEXT_PUBLIC_AUTH_URL", "NEXT_PUBLIC_APP_NAME", "NODE_ENV"]
     },
     "dev": {
       "dependsOn": ["@origami/ui#build"],

@@ -3,10 +3,7 @@ import type Redis from 'ioredis';
 import type { PrismaClient } from '@prisma/client';
 
 export function createHealthHandler(redis: Redis, prisma: PrismaClient) {
-  return async function healthHandler(
-    _request: FastifyRequest,
-    reply: FastifyReply,
-  ) {
+  return async function healthHandler(_request: FastifyRequest, reply: FastifyReply) {
     const health: Record<string, unknown> = {
       status: 'ok',
       service: 'redirect-service',

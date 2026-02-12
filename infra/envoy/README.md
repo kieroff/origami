@@ -30,6 +30,7 @@
 ## Componentes
 
 ### 1. Edge Proxy (`edge/`)
+
 - **TLS Termination**: certificados em `certs/` (auto-gerados para dev, Let's Encrypt para prod)
 - **Rate Limiting**: configuração local + serviço externo via gRPC
 - **Roteamento por Canal**: prefixo de path direciona para o BFF correto
@@ -37,12 +38,14 @@
 - **Circuit Breaker**: proteção contra cascata de falhas
 
 ### 2. Service Mesh Sidecar (`sidecar/`)
+
 - **mTLS**: comunicação interna cifrada entre serviços
 - **Load Balancing**: round-robin / least-request entre réplicas
 - **Retry / Timeout**: políticas por serviço
 - **Observabilidade**: métricas exportadas para Prometheus
 
 ### 3. Rate Limit Service (`ratelimit/`)
+
 - Serviço gRPC dedicado para rate limiting distribuído
 - Usa Redis como backend para contadores compartilhados
 - Políticas por canal (web/pdv/mobile) e por endpoint
