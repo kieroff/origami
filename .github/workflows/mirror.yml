@@ -39,7 +39,7 @@ jobs:
       - name: Configure mirror remote
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          MIRROR_REPO: kieroff/harpia
+          MIRROR_REPO: kieroff/origami
         run: |
           # Remove credenciais antigas do checkout
           git config --local --unset-all http.https://github.com/.extraheader || true
