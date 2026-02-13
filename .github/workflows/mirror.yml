@@ -24,7 +24,7 @@ jobs:
           app_id: ${{ secrets.APP_ID }}
           private_key: ${{ secrets.APP_PRIVATE_KEY }}
           installation_retrieval_mode: id
-          installation_retrieval_payload: ${{ secrets.APP_INSTALLATION_ID }}
+          installation_retrieval_payload: ${{ secrets.INSTALLATION_ID }}
 
       - name: Checkout source repository
         uses: actions/checkout@v4
