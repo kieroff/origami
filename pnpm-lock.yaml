@@ -54,7 +54,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/auth
       '@prisma/client':
-        specifier: ^6.19.1
+        specifier: ^6.19.2
         version: 6.19.2(prisma@6.19.2(typescript@5.9.2))(typescript@5.9.2)
       bcrypt:
         specifier: ^6.0.0

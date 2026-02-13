@@ -22,8 +22,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: cd apps/api && npx prisma generate
-      - run: cd apps/redirect-service && npx prisma generate
       - run: pnpm turbo build
       - run: pnpm turbo lint
       - run: pnpm turbo check-types

@@ -5,6 +5,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "prebuild": "prisma generate",
     "build": "tsc -p tsconfig.json",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
@@ -12,9 +13,9 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.2",
     "fastify": "^5.3.3",
     "ioredis": "^5.4.2",
-    "@prisma/client": "^6.19.1",
     "pino": "^9.6.0"
   },
   "devDependencies": {

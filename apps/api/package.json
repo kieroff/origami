@@ -6,6 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "prebuild": "prisma generate",
     "build": "nest build",
     "dev": "bash ../../infra/scripts/health-check.sh && nest start --watch",
     "start": "nest start",
@@ -38,7 +39,7 @@
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/throttler": "^6.4.0",
     "@origami/auth": "workspace:*",
-    "@prisma/client": "^6.19.1",
+    "@prisma/client": "^6.19.2",
     "bcrypt": "^6.0.0",
     "bullmq": "^5.44.0",
     "cookie-parser": "^1.4.7",
