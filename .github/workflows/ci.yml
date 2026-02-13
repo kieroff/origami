@@ -26,7 +26,7 @@ jobs:
       - run: cd apps/redirect-service && npx prisma generate
       - run: pnpm turbo build
       - run: pnpm turbo lint
-      - run: pnpm turbo typecheck
+      - run: pnpm turbo check-types
 
   test:
     name: Tests
