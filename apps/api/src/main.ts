@@ -27,4 +27,5 @@ async function bootstrap() {
   const logger = app.get(Logger);
   logger.log(`Origami API listening on port ${port}`);
 }
-bootstrap();
+
+void bootstrap();

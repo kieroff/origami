@@ -82,18 +82,20 @@ export class JwtAuthGuard implements CanActivate {
   private extractToken(request: Record<string, unknown>): string | undefined {
     // Header Authorization: Bearer <token>
     const authHeader = (request.headers as Record<string, unknown>)?.authorization;
-    if (authHeader) {
+    if (typeof authHeader === 'string') {
       const [type, token] = authHeader.split(' ');
       if (type === 'Bearer' && token) return token;
     }
 
     // Cookie fallback
-    const cookieToken = request.cookies?.origami_token;
-    if (cookieToken) return cookieToken;
+    const cookies = request.cookies as Record<string, unknown> | undefined;
+    const cookieToken = cookies?.origami_token;
+    if (typeof cookieToken === 'string') return cookieToken;
 
     // Query param fallback (para WebSocket upgrade)
-    const queryToken = request.query?.token;
-    if (queryToken) return queryToken;
+    const query = request.query as Record<string, unknown> | undefined;
+    const queryToken = query?.token;
+    if (typeof queryToken === 'string') return queryToken;
 
     return undefined;
   }

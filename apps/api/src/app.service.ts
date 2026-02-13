@@ -1,6 +1,24 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from './prisma/prisma.service';
 import { RedisService } from './redis/redis.service';
+import { Prisma } from '@prisma/client';
+
+interface ServiceHealth {
+  status: 'connected' | 'disconnected' | 'error' | 'unknown';
+  latency: number;
+}
+
+export interface HealthResponse {
+  status: 'ok' | 'degraded';
+  timestamp: string;
+  uptime: number;
+  version: string;
+  services: {
+    database: ServiceHealth;
+    redis: ServiceHealth;
+  };
+  responseTime?: number;
+}
 
 @Injectable()
 export class AppService {
@@ -13,9 +31,9 @@ export class AppService {
     return 'Origami API is running! 🚀';
   }
 
-  async getHealth() {
+  async getHealth(): Promise<HealthResponse> {
     const startTime = Date.now();
-    const health: Record<string, any> = {
+    const health: HealthResponse = {
       status: 'ok',
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
@@ -29,7 +47,7 @@ export class AppService {
     // Test database
     try {
       const dbStart = Date.now();
-      await this.prisma.$queryRaw`SELECT 1`;
+      await this.prisma.$queryRaw<unknown[]>(Prisma.sql`SELECT 1`);
       health.services.database = {
         status: 'connected',
         latency: Date.now() - dbStart,

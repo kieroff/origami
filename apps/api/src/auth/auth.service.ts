@@ -119,10 +119,8 @@ export class AuthService {
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new UnauthorizedException(
-        (error as Record<string, string>).message ?? 'Authentication failed',
-      );
+      const error = (await response.json().catch(() => ({}))) as Record<string, string>;
+      throw new UnauthorizedException(error.message ?? 'Authentication failed');
     }
 
     return response.json() as Promise<TokenResponse>;

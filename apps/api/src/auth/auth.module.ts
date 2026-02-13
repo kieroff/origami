@@ -16,7 +16,7 @@ import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
     AuthService,
     {
       provide: API_TOKEN_SERVICE,
-      useFactory: async (redis: RedisService, config: ConfigService) => {
+      useFactory: (redis: RedisService, config: ConfigService) => {
         const privateKey = config.get<string>('JWT_PRIVATE_KEY', '');
         const publicKey = config.get<string>('JWT_PUBLIC_KEY', '');
 

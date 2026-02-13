@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
+import type { IncomingMessage } from 'node:http';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
@@ -13,6 +14,12 @@ import { LinksModule } from './links/links.module';
 import { JwtAuthGuard, RolesGuard, ScopesGuard } from '@origami/auth';
 import { RequestIdMiddleware } from './config/request-id.middleware';
 
+interface RequestWithHeaders extends IncomingMessage {
+  headers: IncomingMessage['headers'] & {
+    'x-request-id'?: string;
+  };
+}
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -22,8 +29,8 @@ import { RequestIdMiddleware } from './config/request-id.middleware';
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        pinoHttp: {
+      useFactory: (config: ConfigService) => {
+        const pinoConfig = {
           level: config.get<string>('LOG_LEVEL', 'info'),
           transport:
             config.get<string>('NODE_ENV') !== 'production'
@@ -33,9 +40,10 @@ import { RequestIdMiddleware } from './config/request-id.middleware';
                 }
               : undefined,
           redact: ['req.headers.authorization', 'req.headers.cookie'],
-          genReqId: (req: any) => req.headers['x-request-id'],
-        },
-      }),
+          genReqId: (req: RequestWithHeaders) => req.headers['x-request-id'],
+        };
+        return { pinoHttp: pinoConfig } as any;
+      },
     }),
     ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60000, limit: 100 }],

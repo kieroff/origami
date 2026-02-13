@@ -4,6 +4,11 @@ import { UpdateUserDto } from './dto/update.users.dto';
 import { UsersRepository } from './users.repository';
 import { User } from '@prisma/client';
 
+type UserWithStringDates = Omit<User, 'created_at' | 'updated_at'> & {
+  created_at: string;
+  updated_at: string;
+};
+
 @Injectable()
 export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
@@ -48,7 +53,7 @@ export class UsersService {
     return user;
   }
 
-  private formatUserDate(user: User) {
+  private formatUserDate(user: User): UserWithStringDates {
     return {
       ...user,
       created_at: user.created_at.toISOString(),

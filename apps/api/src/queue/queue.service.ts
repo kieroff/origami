@@ -1,6 +1,6 @@
 import { Injectable, OnModuleDestroy, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Queue, Worker, Job } from 'bullmq';
+import { Queue, Worker, Job, type JobsOptions } from 'bullmq';
 
 @Injectable()
 export class QueueService implements OnModuleDestroy {
@@ -27,9 +27,14 @@ export class QueueService implements OnModuleDestroy {
     return this.queues.get(name)!;
   }
 
-  async addJob<T>(queueName: string, jobName: string, data: T, opts?: any): Promise<Job<T>> {
+  async addJob<T>(
+    queueName: string,
+    jobName: string,
+    data: T,
+    opts?: JobsOptions,
+  ): Promise<Job<T, unknown, string>> {
     const queue = this.getQueue(queueName);
-    return queue.add(jobName, data, opts);
+    return queue.add(jobName, data, opts) as Promise<Job<T, unknown, string>>;
   }
 
   registerWorker<T>(queueName: string, processor: (job: Job<T>) => Promise<void>): Worker {

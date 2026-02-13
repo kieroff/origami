@@ -18,6 +18,7 @@ import { ResponseUsersDto } from './dto/response.users.dto';
 import { Role } from '../common/enums';
 import * as bcrypt from 'bcrypt';
 import { Roles } from '../../auth/decorators';
+import type { User } from '@prisma/client';
 
 @Controller('users')
 export class UsersController {
@@ -104,16 +105,22 @@ export class UsersController {
     return { message: `User ID ${id} activated successfully` };
   }
 
-  private toResponseDto(user: any): ResponseUsersDto {
+  private toResponseDto(
+    user:
+      | User
+      | (Omit<User, 'created_at' | 'updated_at'> & { created_at: string; updated_at: string }),
+  ): ResponseUsersDto {
     return {
       id: user.id,
-      username: user.username,
+      username: user.username ?? undefined,
       email: user.email,
       role: user.role as Role,
-      first_name: user.first_name,
-      last_name: user.last_name,
-      created_at: user.created_at,
-      updated_at: user.updated_at,
+      first_name: user.first_name ?? undefined,
+      last_name: user.last_name ?? undefined,
+      created_at:
+        typeof user.created_at === 'string' ? user.created_at : user.created_at.toISOString(),
+      updated_at:
+        typeof user.updated_at === 'string' ? user.updated_at : user.updated_at.toISOString(),
     };
   }
 }
