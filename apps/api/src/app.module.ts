@@ -42,7 +42,7 @@ interface RequestWithHeaders extends IncomingMessage {
           redact: ['req.headers.authorization', 'req.headers.cookie'],
           genReqId: (req: RequestWithHeaders) => req.headers['x-request-id'],
         };
-        return { pinoHttp: pinoConfig } as any;
+        return { pinoHttp: pinoConfig };
       },
     }),
     ThrottlerModule.forRoot({
