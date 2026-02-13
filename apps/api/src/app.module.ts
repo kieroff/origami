@@ -29,8 +29,8 @@ interface RequestWithHeaders extends IncomingMessage {
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const pinoConfig = {
+      useFactory: (config: ConfigService) => ({
+        pinoHttp: {
           level: config.get<string>('LOG_LEVEL', 'info'),
           transport:
             config.get<string>('NODE_ENV') !== 'production'
@@ -40,10 +40,9 @@ interface RequestWithHeaders extends IncomingMessage {
                 }
               : undefined,
           redact: ['req.headers.authorization', 'req.headers.cookie'],
-          genReqId: (req: RequestWithHeaders) => req.headers['x-request-id'],
-        };
-        return { pinoHttp: pinoConfig };
-      },
+          genReqId: (req: RequestWithHeaders) => req.headers['x-request-id'] || crypto.randomUUID(),
+        },
+      }),
     }),
     ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60000, limit: 100 }],
