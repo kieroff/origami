@@ -1,10 +1,10 @@
 import { Injectable, Inject, UnauthorizedException, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
-import { UsersService } from '../core/users/users.service';
+import { UsersService } from '../core/users/users.service.js';
 import { TokenService, SessionService } from '@origami/auth';
 import type { TokenResponse } from '@origami/auth';
-import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
+import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants.js';
 
 @Injectable()
 export class AuthService {

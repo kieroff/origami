@@ -1,4 +1,4 @@
-import { Role } from '../../common/enums';
+import { Role } from '../../common/enums.js';
 
 export class ResponseUsersDto {
   id: string;

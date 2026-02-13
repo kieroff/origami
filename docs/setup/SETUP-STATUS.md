@@ -91,6 +91,33 @@
 - [x] RedisModule importado
 - [x] .env carregado automaticamente
 
+## 🧪 Framework de Testes
+
+### Vitest
+
+- [x] Vitest 3.0.0 instalado
+- [x] @vitest/ui instalado (interface visual)
+- [x] @vitest/coverage-v8 instalado
+- [x] unplugin-swc instalado (decoradores NestJS)
+- [x] Jest completamente removido
+
+### Configurações
+
+- [x] `vitest.config.ts` - Testes unitários configurado
+- [x] `vitest.config.e2e.ts` - Testes E2E configurado
+- [x] globals: true (describe, it, expect sem imports)
+- [x] Suporte a ESM nativo (module: nodenext)
+- [x] Decoradores TypeScript funcionando
+- [x] Coverage com V8 configurado
+
+### Scripts de Teste
+
+- [x] `test` - Executar testes unitários
+- [x] `test:watch` - Modo watch (HMR)
+- [x] `test:ui` - Interface visual
+- [x] `test:cov` - Coverage report
+- [x] `test:e2e` - Testes end-to-end
+
 ## 🧪 Testes Executados
 
 ### Prisma
@@ -99,6 +126,14 @@
 - [x] `prisma migrate dev` - ✅ Migration aplicada
 - [x] `prisma seed` - ✅ Usuário admin criado
 - [x] Conexão com banco - ✅ Logs confirmam conexão
+
+### Testes
+
+- [x] Testes unitários - ✅ Passando com Vitest
+- [x] Testes E2E - ✅ Funcionando
+- [x] Coverage - ✅ Gerando relatórios
+- [x] Watch mode - ✅ HMR funcionando
+- [x] UI Mode - ✅ Interface visual disponível
 
 ### API
 
@@ -163,7 +198,16 @@ apps/api/
    - Executar `pnpm prisma:migrate`
    - Cliente é gerado automaticamente
 
-4. **Usar no código:**
+4. **Executar testes:**
+
+   ```bash
+   pnpm test              # Testes unitários
+   pnpm test:e2e          # Testes E2E
+   pnpm test:ui           # Interface visual
+   pnpm test:cov          # Com coverage
+   ```
+
+5. **Usar no código:**
 
    ```typescript
    constructor(private prisma: PrismaService) {}
@@ -176,5 +220,7 @@ apps/api/
 ## 📚 Documentação Criada
 
 - [PRISMA.md](PRISMA.md) - Guia completo do Prisma
+- [TESTING.md](TESTING.md) - Guia completo de testes com Vitest
 - [DEPLOY.md](../../DEPLOY.md) - Guia de infraestrutura
 - [README.md](../../infra/README.md) - Serviços disponíveis
+- [ADR-005](../decisions/ADR-005-vitest-test-framework.md) - Decisão de migração para Vitest

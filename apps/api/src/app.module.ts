@@ -4,15 +4,15 @@ import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import type { IncomingMessage } from 'node:http';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { PrismaModule } from './prisma/prisma.module';
-import { RedisModule } from './redis/redis.module';
-import { AuthModule } from './auth/auth.module';
-import { UsersModule } from './core/users/users.module';
-import { LinksModule } from './links/links.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { RedisModule } from './redis/redis.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './core/users/users.module.js';
+import { LinksModule } from './links/links.module.js';
 import { JwtAuthGuard, RolesGuard, ScopesGuard } from '@origami/auth';
-import { RequestIdMiddleware } from './config/request-id.middleware';
+import { RequestIdMiddleware } from './config/request-id.middleware.js';
 
 interface RequestWithHeaders extends IncomingMessage {
   headers: IncomingMessage['headers'] & {

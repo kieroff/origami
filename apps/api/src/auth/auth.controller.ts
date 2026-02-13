@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, Req, Headers, HttpCode, HttpStatus } from '@nestjs/common';
-import { AuthService } from './auth.service';
+import { AuthService } from './auth.service.js';
 import { Public, CurrentUser } from '@origami/auth';
 import type { AuthenticatedUser } from '@origami/auth';
 import type { Request } from 'express';

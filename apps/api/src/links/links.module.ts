@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { LinksController } from './links.controller';
-import { LinksService } from './links.service';
-import { LinksRepository } from './links.repository';
+import { LinksController } from './links.controller.js';
+import { LinksService } from './links.service.js';
+import { LinksRepository } from './links.repository.js';
 
 @Module({
   controllers: [LinksController],

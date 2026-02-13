@@ -11,9 +11,9 @@ import {
   HttpStatus,
   BadRequestException,
 } from '@nestjs/common';
-import { LinksService } from './links.service';
+import { LinksService } from './links.service.js';
 import { Public } from '@origami/auth';
-import { CreateLinkSchema, UpdateLinkSchema, ListLinksQuerySchema } from './dto/link.schema';
+import { CreateLinkSchema, UpdateLinkSchema, ListLinksQuerySchema } from './dto/link.schema.js';
 
 @Controller('links')
 export class LinksController {

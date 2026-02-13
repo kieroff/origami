@@ -1,8 +1,8 @@
 import { Injectable, ConflictException, NotFoundException, Logger } from '@nestjs/common';
-import { LinksRepository } from './links.repository';
-import { RedisService } from '../redis/redis.service';
+import { LinksRepository } from './links.repository.js';
+import { RedisService } from '../redis/redis.service.js';
 import type { ShortLink } from '@prisma/client';
-import type { CreateLinkDto, UpdateLinkDto, ListLinksQuery } from './dto/link.schema';
+import type { CreateLinkDto, UpdateLinkDto, ListLinksQuery } from './dto/link.schema.js';
 
 /** Gera slug aleatório URL-safe */
 function generateSlug(length = 7): string {

@@ -1,4 +1,4 @@
-import { Role } from '../../common/enums';
+import { Role } from '../../common/enums.js';
 import * as z from 'zod';
 
 export const CreateUserSchema = z.object({

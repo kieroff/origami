@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { CreateUserDto } from './dto/create.users.dto';
-import { UpdateUserDto } from './dto/update.users.dto';
-import { UsersRepository } from './users.repository';
+import { CreateUserDto } from './dto/create.users.dto.js';
+import { UpdateUserDto } from './dto/update.users.dto.js';
+import { UsersRepository } from './users.repository.js';
 import { User } from '@prisma/client';
 
 type UserWithStringDates = Omit<User, 'created_at' | 'updated_at'> & {

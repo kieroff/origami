@@ -1,12 +1,12 @@
 import { Module, Global } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
-import { UsersModule } from '../core/users/users.module';
+import { AuthController } from './auth.controller.js';
+import { AuthService } from './auth.service.js';
+import { UsersModule } from '../core/users/users.module.js';
 import { SessionService, TokenService } from '@origami/auth';
-import { RedisModule } from '../redis/redis.module';
-import { RedisService } from '../redis/redis.service';
-import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants';
+import { RedisModule } from '../redis/redis.module.js';
+import { RedisService } from '../redis/redis.service.js';
+import { API_TOKEN_SERVICE, API_SESSION_SERVICE } from './auth.constants.js';
 
 @Global()
 @Module({

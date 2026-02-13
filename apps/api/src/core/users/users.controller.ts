@@ -11,13 +11,13 @@ import {
   BadRequestException,
   ParseUUIDPipe,
 } from '@nestjs/common';
-import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create.users.dto';
-import { UpdateUserDto } from './dto/update.users.dto';
-import { ResponseUsersDto } from './dto/response.users.dto';
-import { Role } from '../common/enums';
+import { UsersService } from './users.service.js';
+import { CreateUserDto } from './dto/create.users.dto.js';
+import { UpdateUserDto } from './dto/update.users.dto.js';
+import { ResponseUsersDto } from './dto/response.users.dto.js';
+import { Role } from '../common/enums.js';
 import * as bcrypt from 'bcrypt';
-import { Roles } from '../../auth/decorators';
+import { Roles } from '../../auth/decorators.js';
 import type { User } from '@prisma/client';
 
 @Controller('users')
