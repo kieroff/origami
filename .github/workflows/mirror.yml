@@ -17,6 +17,12 @@ jobs:
     timeout-minutes: 10  # evita jobs travados
 
     steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # necessário para espelhamento completo
+          persist-credentials: false  # não persiste credenciais do checkout
+
       - name: Generate GitHub App token (destination)
         id: app-token
         uses: tibdex/github-app-token@v2
@@ -25,13 +31,6 @@ jobs:
           private_key: ${{ secrets.APP_PRIVATE_KEY }}
           installation_retrieval_mode: id
           installation_retrieval_payload: ${{ secrets.INSTALLATION_ID }}
-
-      - name: Checkout source repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # necessário para espelhamento completo
-          token: ${{ steps.app-token.outputs.token }}  # usa o token do App
-          persist-credentials: false  # não persiste credenciais do checkout
 
       - name: Configure Git identity
         run: |
