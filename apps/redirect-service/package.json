@@ -10,7 +10,9 @@
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
     "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "echo 'No unit tests configured'",
+    "test:e2e": "echo 'No e2e tests configured'"
   },
   "dependencies": {
     "@prisma/client": "^6.19.2",
