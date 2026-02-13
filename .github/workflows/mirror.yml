@@ -17,12 +17,13 @@ jobs:
     timeout-minutes: 10  # evita jobs travados
 
     steps:
-      - name: Generate GitHub App token
+      - name: Generate GitHub App token (destination)
         id: app-token
         uses: tibdex/github-app-token@v2
         with:
           app_id: ${{ secrets.APP_ID }}
           private_key: ${{ secrets.APP_PRIVATE_KEY }}
+          installation_id: ${{ secrets.APP_INSTALLATION_ID }}
 
       - name: Checkout source repository
         uses: actions/checkout@v4
